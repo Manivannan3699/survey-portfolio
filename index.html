@@ -419,6 +419,47 @@ a.tool:hover{transform:translateY(-3px);border-color:#5a2a27;background:#211f1d}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:700px){.dm{padding:0}.dm-panel{height:100%;border-radius:0}.dm-top{gap:6px;padding:8px 10px}.dm-t{order:3;flex-basis:100%}.dm-top .seg{margin-left:auto}.dm-top .seg button{padding:6px 9px}.dm-cnt{min-width:42px;font-size:.82rem}.dm-x,.dm-nav button{width:38px;height:38px}.dm-nav{gap:3px}.dm-body{padding:14px 10px 24px}}
 
+
+/* Question style library */
+.qs{padding-top:clamp(56px,7vw,96px)}
+.qs-pv{display:block;height:150px;padding:0;overflow:hidden;background:#fff;place-items:initial}
+.qs-mini{width:620px;padding:18px 22px;transform-origin:0 0;pointer-events:none;color:#1b1f2a}
+.qs-stat{display:flex;flex-direction:column;justify-content:center;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.qs-stat b{font-size:1.05rem}.qs-stat small{color:var(--muted);font-size:.82rem}
+.qs-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.qs-desc{margin:0 0 14px;color:var(--muted);max-width:46em}
+.qsm .stage[data-mode="desktop"] .frame{min-width:0}
+.qs-if{display:block;width:100%;min-height:240px;border:0;border-radius:10px;background:#fff;box-shadow:var(--shadow)}
+.qsm .stage[data-mode="mobile"] .qs-if{border-radius:22px;box-shadow:none}
+.qsm .stage[data-mode="mobile"] .frame{margin:0 auto}
+.qs-cz{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.qs-czh{flex-basis:100%;font-size:.88rem}
+.qs-cg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.qs-sws{display:flex;gap:6px;align-items:center}
+.qs-sw{position:relative;width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);background:var(--s);cursor:pointer;padding:0}
+.qs-sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text)}
+.qs-pick{display:inline-block;overflow:hidden}.qs-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.qs-rl{margin-left:auto;background:none;border:0;color:var(--brand);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+@media(max-width:700px){.qs-cz{gap:10px}.qs-cg{flex-wrap:wrap}.qs-rl{margin-left:0}}
+/* Explore boxes */
+.explore{max-width:1100px;margin:0 auto;padding:clamp(40px,6vw,72px) 16px 0}
+.explore h2{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+.explore>p{margin:0 0 20px;color:var(--muted);max-width:40em}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.ex-box{position:relative;display:flex;gap:18px;align-items:center;text-align:left;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);cursor:pointer;font:inherit;transition:border-color .2s,box-shadow .25s,transform .25s}
+.ex-box:hover{border-color:var(--brand);box-shadow:0 18px 40px -24px rgba(0,0,0,.45);transform:translateY(-2px)}
+.ex-box[aria-expanded="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.ex-ic{flex:none;width:76px;height:76px;border-radius:16px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.ex-box b{display:block;font-size:1.25rem;line-height:1.2}
+.ex-box p{margin:4px 0 8px;color:var(--muted);font-size:.95rem}
+.ex-n{font-weight:800;color:var(--brand)}
+.ex-go{font-weight:700;font-size:.9rem;color:var(--brand)}
+.ex-box .ex-go::after{content:" ↓";display:inline-block;transition:transform .25s}
+.ex-box[aria-expanded="true"] .ex-go::after{transform:rotate(180deg)}
+.ex-box[aria-expanded="true"] .ex-open{display:none}.ex-box .ex-close{display:none}.ex-box[aria-expanded="true"] .ex-close{display:inline}
+#demos[hidden],#styles[hidden]{display:none}
+.qs-reset{margin-top:12px;background:none;border:0;padding:6px 0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+
 /* Closing call to action */
 .cta{max-width:900px;margin:60px auto 0;padding:0 16px}
 .cta .sv-inner{padding:26px 22px}
@@ -719,7 +760,7 @@ footer p{margin:0 0 6px}
 <body>
 
 <div class="band">
-<div class="topbar"><a class="mark" href="#top"><i>MK</i>Manivannan K</a><nav aria-label="Sections"><a href="#demos">Demos</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
+<div class="topbar"><a class="mark" href="#top"><i>MK</i>Manivannan K</a><nav aria-label="Sections"><a href="#demos">Demos</a><a href="#styles">Styles</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
 <header class="hero" id="top">
   <div>
     <h1>Survey components people actually want to click.</h1>
@@ -752,7 +793,23 @@ footer p{margin:0 0 6px}
 </header>
 </div>
 
-<main class="dsec" id="demos">
+
+<section class="explore" id="explore">
+  <h2>Explore the work</h2>
+  <p>Two collections, each one click away. Open one to try every question yourself on a desktop or phone screen.</p>
+  <div class="ex-grid">
+    <button type="button" class="ex-box" data-pane="demos" aria-expanded="false" aria-controls="demos">
+      <span class="ex-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/><circle cx="17" cy="13" r="1.4" fill="currentColor"/></svg></span>
+      <span><b>Live question demos</b><p><span class="ex-n" id="exDemoN">31</span> working survey questions: custom grids, autosum, sliders, ranking, the patient chart and more.</p><span class="ex-go"><span class="ex-open">Open demos</span><span class="ex-close">Close demos</span></span></span>
+    </button>
+    <button type="button" class="ex-box" data-pane="styles" aria-expanded="false" aria-controls="styles">
+      <span class="ex-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+      <span><b>Question style library</b><p><span class="ex-n" id="exStyleN">53</span> looks for standard questions, with colours, corners, text size and fonts you can change live.</p><span class="ex-go"><span class="ex-open">Open styles</span><span class="ex-close">Close styles</span></span></span>
+    </button>
+  </div>
+</section>
+
+<main class="dsec" id="demos" hidden>
   <div class="dhead"><div><h2>Live question demos</h2><p>Each card is a working Decipher-style question. Open one to answer it on a desktop or phone screen, and see the exact data it records.</p></div>
     <div class="prog" aria-live="polite"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle class="rg" cx="23" cy="23" r="19" fill="none" stroke-width="5"/><circle class="rv2" id="progRing" cx="23" cy="23" r="19" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg><div><b id="progTxt">0 of 0 tried</b><small>Complete a question to tick it off</small></div></div></div>
   <div class="dtools">
@@ -762,6 +819,26 @@ footer p{margin:0 0 6px}
   <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
   <div class="dgrid" id="dgrid" aria-live="polite"></div>
 </main>
+
+<section class="dsec qs" id="styles" hidden>
+  <div class="dhead"><div><h2>Question style library</h2><p>The same Decipher question, many looks. Open a style to answer it on a desktop or phone screen. Every style keeps Decipher's own data, validation and back button, so it drops into any study.</p></div>
+    <div class="qs-stat"><b id="qsTotal"></b><small>Ready to use in any survey</small></div></div>
+  <div class="dtools"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qsq" type="search" placeholder="Search, e.g. stars, cart, swipe" aria-label="Search question styles" autocomplete="off" spellcheck="false"></label></div>
+  <div class="cats" id="qscats" role="group" aria-label="Filter styles by category"></div>
+  <div class="dgrid" id="qsgrid" aria-live="polite"></div>
+</section>
+
+<div class="dm qsm" id="qsm" role="dialog" aria-modal="true" aria-labelledby="qsTitle" hidden>
+  <div class="dm-panel">
+    <div class="dm-top">
+      <button type="button" class="dm-x" id="qsClose" aria-label="Close style">✕</button>
+      <div class="dm-t" id="qsHead"><small><i></i><span id="qsCat"></span></small><h2 id="qsTitle"></h2></div>
+      <div class="seg" id="qsMode" role="group" aria-label="Preview as"><button type="button" data-mode="desktop">Desktop</button><button type="button" data-mode="mobile">Mobile</button></div>
+      <div class="dm-nav"><button type="button" id="qsPrev" aria-label="Previous style">‹</button><span class="dm-cnt" id="qsCnt"></span><button type="button" id="qsNext" aria-label="Next style">›</button></div>
+    </div>
+    <div class="dm-body" id="qsBody"></div>
+  </div>
+</div>
 
 <div class="dm" id="dm" role="dialog" aria-modal="true" aria-labelledby="dmTitle" hidden>
   <div class="dm-panel">
@@ -1754,6 +1831,1157 @@ $('.lb-next',lb).addEventListener('click',()=>show(gi+1));
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)closeLb();});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
   if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(gi-1);if(e.key==='ArrowRight')show(gi+1);});
+</script>
+
+<script id="qs-mustache">(function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?module.exports=factory():typeof define==="function"&&define.amd?define(factory):(global=global||self,global.Mustache=factory())})(this,function(){"use strict";var objectToString=Object.prototype.toString;var isArray=Array.isArray||function isArrayPolyfill(object){return objectToString.call(object)==="[object Array]"};function isFunction(object){return typeof object==="function"}function typeStr(obj){return isArray(obj)?"array":typeof obj}function escapeRegExp(string){return string.replace(/[\-\[\]{}()*+?.,\\\^$|#\s]/g,"\\$&")}function hasProperty(obj,propName){return obj!=null&&typeof obj==="object"&&propName in obj}function primitiveHasOwnProperty(primitive,propName){return primitive!=null&&typeof primitive!=="object"&&primitive.hasOwnProperty&&primitive.hasOwnProperty(propName)}var regExpTest=RegExp.prototype.test;function testRegExp(re,string){return regExpTest.call(re,string)}var nonSpaceRe=/\S/;function isWhitespace(string){return!testRegExp(nonSpaceRe,string)}var entityMap={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","/":"&#x2F;","`":"&#x60;","=":"&#x3D;"};function escapeHtml(string){return String(string).replace(/[&<>"'`=\/]/g,function fromEntityMap(s){return entityMap[s]})}var whiteRe=/\s*/;var spaceRe=/\s+/;var equalsRe=/\s*=/;var curlyRe=/\s*\}/;var tagRe=/#|\^|\/|>|\{|&|=|!/;function parseTemplate(template,tags){if(!template)return[];var lineHasNonSpace=false;var sections=[];var tokens=[];var spaces=[];var hasTag=false;var nonSpace=false;var indentation="";var tagIndex=0;function stripSpace(){if(hasTag&&!nonSpace){while(spaces.length)delete tokens[spaces.pop()]}else{spaces=[]}hasTag=false;nonSpace=false}var openingTagRe,closingTagRe,closingCurlyRe;function compileTags(tagsToCompile){if(typeof tagsToCompile==="string")tagsToCompile=tagsToCompile.split(spaceRe,2);if(!isArray(tagsToCompile)||tagsToCompile.length!==2)throw new Error("Invalid tags: "+tagsToCompile);openingTagRe=new RegExp(escapeRegExp(tagsToCompile[0])+"\\s*");closingTagRe=new RegExp("\\s*"+escapeRegExp(tagsToCompile[1]));closingCurlyRe=new RegExp("\\s*"+escapeRegExp("}"+tagsToCompile[1]))}compileTags(tags||mustache.tags);var scanner=new Scanner(template);var start,type,value,chr,token,openSection;while(!scanner.eos()){start=scanner.pos;value=scanner.scanUntil(openingTagRe);if(value){for(var i=0,valueLength=value.length;i<valueLength;++i){chr=value.charAt(i);if(isWhitespace(chr)){spaces.push(tokens.length);indentation+=chr}else{nonSpace=true;lineHasNonSpace=true;indentation+=" "}tokens.push(["text",chr,start,start+1]);start+=1;if(chr==="\n"){stripSpace();indentation="";tagIndex=0;lineHasNonSpace=false}}}if(!scanner.scan(openingTagRe))break;hasTag=true;type=scanner.scan(tagRe)||"name";scanner.scan(whiteRe);if(type==="="){value=scanner.scanUntil(equalsRe);scanner.scan(equalsRe);scanner.scanUntil(closingTagRe)}else if(type==="{"){value=scanner.scanUntil(closingCurlyRe);scanner.scan(curlyRe);scanner.scanUntil(closingTagRe);type="&"}else{value=scanner.scanUntil(closingTagRe)}if(!scanner.scan(closingTagRe))throw new Error("Unclosed tag at "+scanner.pos);if(type==">"){token=[type,value,start,scanner.pos,indentation,tagIndex,lineHasNonSpace]}else{token=[type,value,start,scanner.pos]}tagIndex++;tokens.push(token);if(type==="#"||type==="^"){sections.push(token)}else if(type==="/"){openSection=sections.pop();if(!openSection)throw new Error('Unopened section "'+value+'" at '+start);if(openSection[1]!==value)throw new Error('Unclosed section "'+openSection[1]+'" at '+start)}else if(type==="name"||type==="{"||type==="&"){nonSpace=true}else if(type==="="){compileTags(value)}}stripSpace();openSection=sections.pop();if(openSection)throw new Error('Unclosed section "'+openSection[1]+'" at '+scanner.pos);return nestTokens(squashTokens(tokens))}function squashTokens(tokens){var squashedTokens=[];var token,lastToken;for(var i=0,numTokens=tokens.length;i<numTokens;++i){token=tokens[i];if(token){if(token[0]==="text"&&lastToken&&lastToken[0]==="text"){lastToken[1]+=token[1];lastToken[3]=token[3]}else{squashedTokens.push(token);lastToken=token}}}return squashedTokens}function nestTokens(tokens){var nestedTokens=[];var collector=nestedTokens;var sections=[];var token,section;for(var i=0,numTokens=tokens.length;i<numTokens;++i){token=tokens[i];switch(token[0]){case"#":case"^":collector.push(token);sections.push(token);collector=token[4]=[];break;case"/":section=sections.pop();section[5]=token[2];collector=sections.length>0?sections[sections.length-1][4]:nestedTokens;break;default:collector.push(token)}}return nestedTokens}function Scanner(string){this.string=string;this.tail=string;this.pos=0}Scanner.prototype.eos=function eos(){return this.tail===""};Scanner.prototype.scan=function scan(re){var match=this.tail.match(re);if(!match||match.index!==0)return"";var string=match[0];this.tail=this.tail.substring(string.length);this.pos+=string.length;return string};Scanner.prototype.scanUntil=function scanUntil(re){var index=this.tail.search(re),match;switch(index){case-1:match=this.tail;this.tail="";break;case 0:match="";break;default:match=this.tail.substring(0,index);this.tail=this.tail.substring(index)}this.pos+=match.length;return match};function Context(view,parentContext){this.view=view;this.cache={".":this.view};this.parent=parentContext}Context.prototype.push=function push(view){return new Context(view,this)};Context.prototype.lookup=function lookup(name){var cache=this.cache;var value;if(cache.hasOwnProperty(name)){value=cache[name]}else{var context=this,intermediateValue,names,index,lookupHit=false;while(context){if(name.indexOf(".")>0){intermediateValue=context.view;names=name.split(".");index=0;while(intermediateValue!=null&&index<names.length){if(index===names.length-1)lookupHit=hasProperty(intermediateValue,names[index])||primitiveHasOwnProperty(intermediateValue,names[index]);intermediateValue=intermediateValue[names[index++]]}}else{intermediateValue=context.view[name];lookupHit=hasProperty(context.view,name)}if(lookupHit){value=intermediateValue;break}context=context.parent}cache[name]=value}if(isFunction(value))value=value.call(this.view);return value};function Writer(){this.templateCache={_cache:{},set:function set(key,value){this._cache[key]=value},get:function get(key){return this._cache[key]},clear:function clear(){this._cache={}}}}Writer.prototype.clearCache=function clearCache(){if(typeof this.templateCache!=="undefined"){this.templateCache.clear()}};Writer.prototype.parse=function parse(template,tags){var cache=this.templateCache;var cacheKey=template+":"+(tags||mustache.tags).join(":");var isCacheEnabled=typeof cache!=="undefined";var tokens=isCacheEnabled?cache.get(cacheKey):undefined;if(tokens==undefined){tokens=parseTemplate(template,tags);isCacheEnabled&&cache.set(cacheKey,tokens)}return tokens};Writer.prototype.render=function render(template,view,partials,config){var tags=this.getConfigTags(config);var tokens=this.parse(template,tags);var context=view instanceof Context?view:new Context(view,undefined);return this.renderTokens(tokens,context,partials,template,config)};Writer.prototype.renderTokens=function renderTokens(tokens,context,partials,originalTemplate,config){var buffer="";var token,symbol,value;for(var i=0,numTokens=tokens.length;i<numTokens;++i){value=undefined;token=tokens[i];symbol=token[0];if(symbol==="#")value=this.renderSection(token,context,partials,originalTemplate,config);else if(symbol==="^")value=this.renderInverted(token,context,partials,originalTemplate,config);else if(symbol===">")value=this.renderPartial(token,context,partials,config);else if(symbol==="&")value=this.unescapedValue(token,context);else if(symbol==="name")value=this.escapedValue(token,context,config);else if(symbol==="text")value=this.rawValue(token);if(value!==undefined)buffer+=value}return buffer};Writer.prototype.renderSection=function renderSection(token,context,partials,originalTemplate,config){var self=this;var buffer="";var value=context.lookup(token[1]);function subRender(template){return self.render(template,context,partials,config)}if(!value)return;if(isArray(value)){for(var j=0,valueLength=value.length;j<valueLength;++j){buffer+=this.renderTokens(token[4],context.push(value[j]),partials,originalTemplate,config)}}else if(typeof value==="object"||typeof value==="string"||typeof value==="number"){buffer+=this.renderTokens(token[4],context.push(value),partials,originalTemplate,config)}else if(isFunction(value)){if(typeof originalTemplate!=="string")throw new Error("Cannot use higher-order sections without the original template");value=value.call(context.view,originalTemplate.slice(token[3],token[5]),subRender);if(value!=null)buffer+=value}else{buffer+=this.renderTokens(token[4],context,partials,originalTemplate,config)}return buffer};Writer.prototype.renderInverted=function renderInverted(token,context,partials,originalTemplate,config){var value=context.lookup(token[1]);if(!value||isArray(value)&&value.length===0)return this.renderTokens(token[4],context,partials,originalTemplate,config)};Writer.prototype.indentPartial=function indentPartial(partial,indentation,lineHasNonSpace){var filteredIndentation=indentation.replace(/[^ \t]/g,"");var partialByNl=partial.split("\n");for(var i=0;i<partialByNl.length;i++){if(partialByNl[i].length&&(i>0||!lineHasNonSpace)){partialByNl[i]=filteredIndentation+partialByNl[i]}}return partialByNl.join("\n")};Writer.prototype.renderPartial=function renderPartial(token,context,partials,config){if(!partials)return;var tags=this.getConfigTags(config);var value=isFunction(partials)?partials(token[1]):partials[token[1]];if(value!=null){var lineHasNonSpace=token[6];var tagIndex=token[5];var indentation=token[4];var indentedValue=value;if(tagIndex==0&&indentation){indentedValue=this.indentPartial(value,indentation,lineHasNonSpace)}var tokens=this.parse(indentedValue,tags);return this.renderTokens(tokens,context,partials,indentedValue,config)}};Writer.prototype.unescapedValue=function unescapedValue(token,context){var value=context.lookup(token[1]);if(value!=null)return value};Writer.prototype.escapedValue=function escapedValue(token,context,config){var escape=this.getConfigEscape(config)||mustache.escape;var value=context.lookup(token[1]);if(value!=null)return typeof value==="number"&&escape===mustache.escape?String(value):escape(value)};Writer.prototype.rawValue=function rawValue(token){return token[1]};Writer.prototype.getConfigTags=function getConfigTags(config){if(isArray(config)){return config}else if(config&&typeof config==="object"){return config.tags}else{return undefined}};Writer.prototype.getConfigEscape=function getConfigEscape(config){if(config&&typeof config==="object"&&!isArray(config)){return config.escape}else{return undefined}};var mustache={name:"mustache.js",version:"4.2.0",tags:["{{","}}"],clearCache:undefined,escape:undefined,parse:undefined,render:undefined,Scanner:undefined,Context:undefined,Writer:undefined,set templateCache(cache){defaultWriter.templateCache=cache},get templateCache(){return defaultWriter.templateCache}};var defaultWriter=new Writer;mustache.clearCache=function clearCache(){return defaultWriter.clearCache()};mustache.parse=function parse(template,tags){return defaultWriter.parse(template,tags)};mustache.render=function render(template,view,partials,config){if(typeof template!=="string"){throw new TypeError('Invalid template! Template should be a "string" '+'but "'+typeStr(template)+'" was given as the first '+"argument for mustache#render(template, view, partials)")}return defaultWriter.render(template,view,partials,config)};mustache.escape=escapeHtml;mustache.Scanner=Scanner;mustache.Context=Context;mustache.Writer=Writer;return mustache});
+</script>
+<script id="qs-lib">/*! mq-lib.js - Mustache question modules for Decipher/Forsta surveys.
+ *  Needs mustache.min.js (4.x) loaded before this file.
+ *  MQ.use(questionLabel, layout, opts)   - Decipher question: reads its rows/cols, hides the native answers, keeps them in sync
+ *  MQ.use('#element', layout, {data:{}}) - any page: render from your own data
+ *  MQ.auto(label)                        - reads cs:mq / cs:mqopt from window.csLogicConfigs[label]
+ *  Layouts: single.list, multi.list, single.cards, multi.cards, single.pills, multi.chips, single.keys, single.image, multi.image, multi.toggles, select.styled, select.search, grid.table, gridm.table, grid.rowcards, gridm.chips, grid.carousel, grid.accordion, grid.bipolar, grid.dropdowns, grid.cardsort, maxdiff.table, rating.nps, rating.stars, rating.faces, rating.thumbs, rating.segmented, rating.slider, text.area, text.line, text.multi, number.autosum, number.steppers, number.sliders, rank.tap, rank.drag, number.cart, single.choice, grid.swipe, multi.highlight, grid.highlight, number.price, number.donut, grid.segmented, grid.stars, grid.sliders, single.versus, text.heatmap
+ */
+(function () {
+  if (window.MQ && window.MQ.layouts) return;
+  window.MQ = (function mqRuntime() {
+  var DEF = {
+    select: 'Select an option', search: 'Type to search', noMatch: 'No matches', type: 'Type your answer here',
+    chars: 'characters left', total: 'Total', rankHint: 'Tap items in order of preference',
+    dragHint: 'Drag the handle or use the arrows to reorder', clear: 'Clear', prev: 'Previous', next: 'Next',
+    specify: 'Please specify', slide: 'Move the slider to answer', up: 'Move up', down: 'Move down', done: 'All sorted',
+    add: 'Add', cart: 'Your basket', items: 'items', budget: 'Budget left', remove: 'Remove', empty: 'Your basket is empty',
+    choose: 'Choose this', option: 'Option', undo: 'Undo', swipeHint: 'Swipe the card or use the buttons',
+    hlHint: 'Tap a phrase to mark it. Tap again to change.', orderHint: 'Each price should be higher than the one above.',
+    vs: 'VS', heatHint: 'Click on the picture to mark the spots'
+  };
+  var PAL = ['#1240e0', '#e8590c', '#2b8a3e', '#c2255c', '#7048e8', '#0c8599', '#f08c00', '#5c940d'];
+  var REG = {}, BASE = '', done = {}, THEME = {};
+
+  function each(a, fn) { for (var i = 0; i < a.length; i++) fn(a[i], i); }
+  function all(root, sel) { return [].slice.call(root.querySelectorAll(sel)); }
+  function fire(n, types) {
+    each(types || ['input', 'change'], function (t) {
+      var e; try { e = new Event(t, { bubbles: true }); } catch (x) { e = document.createEvent('HTMLEvents'); e.initEvent(t, true, false); }
+      n.dispatchEvent(e);
+    });
+  }
+  function evt(root, name, detail) {
+    var ev; try { ev = new CustomEvent(name, { bubbles: true, detail: detail }); }
+    catch (x) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent(name, true, false, detail); }
+    root.dispatchEvent(ev);
+  }
+  function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function strip(h) { if (h == null) return ''; var t = document.createElement('div'); t.innerHTML = String(h); return (t.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function noimg(h) { return String(h == null ? '' : h).replace(/<img[^>]*>/gi, '').trim(); }
+  function soft(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '';
+    var n = parseInt(m[1], 16), c = [n >> 16, n >> 8 & 255, n & 255];
+    return 'rgb(' + c.map(function (v) { return Math.round(v + (255 - v) * 0.9); }).join(',') + ')';
+  }
+  function prep(d, op) {
+    var o = JSON.parse(JSON.stringify(d)), L = window.MQLang || {}, k, n;
+    o.lang = {}; for (k in DEF) o.lang[k] = DEF[k]; for (k in L) o.lang[k] = L[k];
+    o.currency = o.currency || ''; o.decimals = o.decimals != null ? o.decimals : 2; o.selectText = o.selectText || o.lang.select;
+    n = (o.options || []).length;
+    each(o.options || [], function (x, i) {
+      var t = n > 1 ? i / (n - 1) * 2 - 1 : 0;
+      x.idx = i; x.num = i + 1; x.key = String.fromCharCode(65 + i);
+      if (x.plain == null) x.plain = strip(x.label); x.text = noimg(x.label);
+      x.mouth = 'M7.5 15.5 Q12 ' + (15.5 + t * 3.5).toFixed(1) + ' 16.5 15.5';
+      x.pct = n > 1 ? +(i / (n - 1) * 100).toFixed(3) : 50;
+    });
+    each(o.cols || [], function (c) { if (c.colPlain == null) c.colPlain = strip(c.colLabel); });
+    each(o.rows || [], function (x, i) {
+      x.idx = i; x.num = i + 1; if (x.rowPlain == null) x.rowPlain = strip(x.rowLabel);
+      x.rowText = noimg(x.rowLabel); x.color = PAL[i % PAL.length];
+      if (x.price != null) x.priceTxt = (+x.price).toFixed(o.decimals);
+      if (o.cols) x.cells = o.cols.map(function (c) { return { key: x.rowId + '.' + c.colValue, colValue: c.colValue, colLabel: c.colLabel, colPlain: c.colPlain }; });
+    });
+    o.matrix = !!(o.cols && o.cols.length > 1);
+    o.last = Math.max(0, n - 1); o.mid = Math.floor(o.last / 2);
+    o.maxlen = o.maxlen || 500; o.step = o.step || 1; o.max = o.max || (o.rows || []).length || 3;
+    if (o.cols && o.cols.length) { o.lastCol = o.cols.length - 1; o.midCol = Math.floor(o.lastCol / 2); o.firstColLabel = o.cols[0].colLabel; o.lastColLabel = o.cols[o.lastCol].colLabel; }
+    o.lo = o.lo != null ? o.lo : 0; o.hi = o.hi != null ? o.hi : 100; o.unit = o.unit || '';
+    if (o.lowLabel == null) o.lowLabel = L.lowLabel || '';
+    if (o.highLabel == null) o.highLabel = L.highLabel || '';
+    if (o.bestLabel == null) o.bestLabel = L.bestLabel || 'Most';
+    if (o.worstLabel == null) o.worstLabel = L.worstLabel || 'Least';
+    o.opt = op || {};
+    return o;
+  }
+
+  /* ---------------- behaviours ---------------- */
+  var B = {};
+
+  B.single = B.multi = function (root, d, emit, init, op, other) {
+    var ins = all(root, 'input.mq-input'), oes = all(root, 'input.mq-oe'), cap = root.querySelector('[data-cap]'),
+        rng = root.querySelector('.mq-rng'), max = +op.max || 0;
+    function oe() { var o = {}; each(oes, function (t) { o[t.getAttribute('data-oe')] = t.value; }); return o; }
+    function val() { var a = []; each(ins, function (n) { if (n.checked) a.push(n.getAttribute('data-id')); }); return a; }
+    function send() { emit(val(), { other: oe() }); }
+    function paint() {
+      var sel = -1, c = 0;
+      each(ins, function (n, i) { n.closest('.mq-opt').classList.toggle('on', n.checked); if (n.checked) { sel = i; c++; } });
+      each(ins, function (n, i) {
+        var w = n.closest('.mq-opt');
+        w.classList.toggle('fill', sel > -1 && i <= sel);
+        if (n.type === 'checkbox' && max) {
+          var off = !n.checked && c >= max && !n.hasAttribute('data-exclusive');
+          w.classList.toggle('off', off); n.disabled = off;
+        }
+      });
+      each(oes, function (t) {
+        var id = t.getAttribute('data-oe'), on = ins.some(function (n) { return n.checked && n.getAttribute('data-id') === id; });
+        if (t.getAttribute('data-for')) t.classList.toggle('show', on);
+        if (!on && t.value) t.value = '';
+      });
+      if (cap) cap.textContent = sel > -1 ? ins[sel].getAttribute('data-label') : (rng ? d.lang.slide : '');
+      if (rng) {
+        if (sel > -1) rng.value = sel;
+        rng.classList.toggle('set', sel > -1);
+        rng.style.setProperty('--p', (sel > -1 ? sel / Math.max(1, ins.length - 1) * 100 : 0) + '%');
+      }
+    }
+    function next() {
+      setTimeout(function () {
+        var b = document.querySelector(op.nextSel || '#btn_continue, button[name=continue], input[name=continue]');
+        if (b) b.click(); else evt(root, 'mq:next', { qid: d.qid });
+      }, op.nextDelay || 450);
+    }
+    each(ins, function (n) {
+      n.addEventListener('change', function () {
+        if (n.type === 'checkbox' && n.checked) {
+          var ex = n.hasAttribute('data-exclusive');
+          each(ins, function (m) { if (m !== n && (ex || m.hasAttribute('data-exclusive'))) m.checked = false; });
+        }
+        paint(); send();
+        var t = n.checked && (n.closest('.mq-opt').querySelector('.mq-oe') || root.querySelector('.mq-oe[data-for="' + n.getAttribute('data-id') + '"]'));
+        if (t) t.focus();
+        else if (n.type === 'radio' && n.checked && op.autoNext) next();
+      });
+    });
+    each(oes, function (t) {
+      t.addEventListener('input', send);
+      t.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    });
+    if (rng) {
+      var pick = function () {
+        var i = +rng.value;
+        if (!ins[i].checked) { ins[i].checked = true; paint(); send(); } else paint();
+      };
+      rng.addEventListener('input', pick); rng.addEventListener('change', pick); rng.addEventListener('pointerup', pick);
+    }
+    if (root.hasAttribute('data-keys')) {
+      document.addEventListener('keydown', function (e) {
+        var t = e.target, i = (e.key || '').toUpperCase().charCodeAt(0) - 65;
+        if (!document.body.contains(root) || (e.key || '').length !== 1 || /TEXTAREA|SELECT/.test(t.tagName) || (t.tagName === 'INPUT' && t.type === 'text')) return;
+        if (i > -1 && i < ins.length && !ins[i].disabled) { ins[i].checked = ins[i].type === 'radio' ? true : !ins[i].checked; fire(ins[i]); }
+      });
+    }
+    if (init) each(ins, function (n) { n.checked = init.indexOf(n.getAttribute('data-id')) > -1; });
+    if (other) each(oes, function (t) { var v = other[t.getAttribute('data-oe')]; if (v) t.value = v; });
+    paint();
+  };
+
+  B.select = function (root, d, emit, init) {
+    var s = root.querySelector('select');
+    if (s) {
+      if (init) s.value = init;
+      root.classList.toggle('on', !!s.value);
+      s.addEventListener('change', function () { root.classList.toggle('on', !!s.value); emit(s.value); });
+      return;
+    }
+    var q = root.querySelector('.mq-q'), items = all(root, '.mq-item'), empty = root.querySelector('.mq-empty'), cur = '';
+    function find(v) { return items.filter(function (x) { return x.getAttribute('data-value') === v; })[0]; }
+    function open(b) { root.classList.toggle('open', b); q.setAttribute('aria-expanded', b ? 'true' : 'false'); }
+    function pick(it) {
+      cur = it.getAttribute('data-value'); q.value = it.textContent.trim();
+      each(items, function (x) { x.classList.toggle('on', x === it); });
+      open(false); emit(cur);
+    }
+    function filter() {
+      var t = q.value.toLowerCase(), c = 0;
+      each(items, function (x) { var ok = x.textContent.toLowerCase().indexOf(t) > -1; x.hidden = !ok; if (ok) c++; });
+      empty.hidden = c > 0;
+    }
+    q.addEventListener('focus', function () { open(true); q.select(); each(items, function (x) { x.hidden = false; }); empty.hidden = true; });
+    q.addEventListener('input', function () { open(true); filter(); });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var v = items.filter(function (x) { return !x.hidden; })[0]; e.preventDefault(); if (v) pick(v); }
+      if (e.key === 'Escape') open(false);
+    });
+    q.addEventListener('blur', function () { open(false); var it = find(cur); q.value = it ? it.textContent.trim() : ''; });
+    each(items, function (x) { x.addEventListener('mousedown', function (e) { e.preventDefault(); pick(x); }); });
+    if (init && find(init)) { cur = init; q.value = find(init).textContent.trim(); find(init).classList.add('on'); }
+  };
+
+  B.grid = function (root, d, emit, init, op) {
+    var ins = all(root, 'input.mq-input'), sels = all(root, 'select.mq-gs'), rows = all(root, '.mq-gr'),
+        dots = all(root, '.mq-dots i'), track = root.querySelector('.mq-track'), prog = root.querySelector('[data-progress]'),
+        acc = root.hasAttribute('data-acc'), sort = root.hasAttribute('data-sort'), names = {};
+    each(d.rows, function (r) { names[r.rowId] = r.rowPlain; });
+    function val() {
+      var o = {};
+      each(d.rows, function (r) { o[r.rowId] = []; });
+      each(ins, function (n) { if (n.checked) o[n.getAttribute('data-row')].push(n.value); });
+      each(sels, function (s) { if (s.value) o[s.getAttribute('data-row')] = [s.value]; });
+      return o;
+    }
+    function isDone(r) { var s = r.querySelector('select.mq-gs'); return !!r.querySelector('input:checked') || !!(s && s.value); }
+    function todo() { return rows.filter(function (r) { return !isDone(r); })[0] || null; }
+    function cur() { return track ? Math.round(track.scrollLeft / (track.clientWidth || 1)) : 0; }
+    function openRow(r) { each(rows, function (x) { x.classList.toggle('open', x === r); }); }
+    function paint() {
+      each(ins, function (n) { var w = n.closest('.mq-cell'); if (w) w.classList.toggle('on', n.checked); });
+      each(rows, function (r) {
+        var cs = all(r, 'input.mq-input'), sel = -1, rg = r.querySelector('.mq-rng'), cp = r.querySelector('[data-cap]');
+        each(cs, function (n, i) { if (n.checked) sel = i; });
+        each(cs, function (n, i) { var w = n.closest('.mq-cell'); if (w) w.classList.toggle('fill', sel > -1 && i <= sel); });
+        if (rg) {
+          if (sel > -1) rg.value = sel;
+          rg.classList.toggle('set', sel > -1);
+          rg.style.setProperty('--p', (sel > -1 ? sel / Math.max(1, cs.length - 1) * 100 : 0) + '%');
+        }
+        if (cp) cp.textContent = sel > -1 ? cs[sel].getAttribute('data-l') : '';
+      });
+      each(rows, function (r, i) {
+        var ok = isDone(r); r.classList.toggle('done', ok);
+        if (dots[i]) { dots[i].classList.toggle('done', ok); dots[i].classList.toggle('cur', i === cur()); }
+        var a = r.querySelector('.mq-ans');
+        if (a) a.textContent = all(r, 'input:checked').map(function (n) { return n.getAttribute('data-l'); }).join(', ');
+      });
+      if (prog) prog.textContent = (cur() + 1) + ' / ' + rows.length;
+      if (sort) {
+        var first = todo();
+        each(rows, function (r) { r.classList.toggle('cur', r === first); });
+        root.classList.toggle('all', !first);
+        each(all(root, '.mq-bk'), function (bk) {
+          var cv = bk.getAttribute('data-col'), box = bk.querySelector('.mq-chips'), c = 0;
+          box.innerHTML = '';
+          each(ins, function (n) {
+            if (!n.checked || n.value !== cv) return;
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'mq-chip'; b.setAttribute('data-row', n.getAttribute('data-row'));
+            b.textContent = names[n.getAttribute('data-row')]; box.appendChild(b); c++;
+          });
+          bk.querySelector('[data-n]').textContent = c;
+        });
+      }
+    }
+    function go(i) { if (!track) return; i = Math.max(0, Math.min(rows.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+    if (init) {
+      each(ins, function (n) { var a = init[n.getAttribute('data-row')] || []; n.checked = a.indexOf(n.value) > -1; });
+      each(sels, function (s) { var a = init[s.getAttribute('data-row')] || []; s.value = a[0] || ''; });
+    }
+    each(ins, function (n) {
+      n.addEventListener('change', function () {
+        paint(); emit(val());
+        if (n.type !== 'radio') return;
+        if (root.hasAttribute('data-advance')) setTimeout(function () { go(cur() + 1); }, 260);
+        if (acc) setTimeout(function () { openRow(todo()); }, 260);
+      });
+    });
+    each(sels, function (s) { s.addEventListener('change', function () { s.classList.toggle('on', !!s.value); paint(); emit(val()); }); s.classList.toggle('on', !!s.value); });
+    each(rows, function (r) {
+      var rg = r.querySelector('.mq-rng'); if (!rg) return;
+      var cs = all(r, 'input.mq-input'), pick = function () {
+        var n = cs[+rg.value]; if (!n) return;
+        if (!n.checked) { n.checked = true; paint(); emit(val()); } else paint();
+      };
+      rg.addEventListener('input', pick); rg.addEventListener('change', pick); rg.addEventListener('pointerup', pick);
+    });
+    each(all(root, '[data-nav]'), function (b) { b.addEventListener('click', function () { go(cur() + (+b.getAttribute('data-nav'))); }); });
+    root.addEventListener('click', function (e) {
+      var h = e.target.closest('.mq-hd');
+      if (h && acc) { var r = h.closest('.mq-gr'); openRow(r.classList.contains('open') ? null : r); }
+      var ch = e.target.closest('.mq-chip');
+      if (ch && !op.readOnly) {
+        each(ins, function (n) { if (n.getAttribute('data-row') === ch.getAttribute('data-row')) n.checked = false; });
+        paint(); emit(val());
+      }
+    });
+    if (track) track.addEventListener('scroll', function () { clearTimeout(track._t); track._t = setTimeout(paint, 60); });
+    paint();
+    if (acc) openRow(todo());
+  };
+
+  B.maxdiff = function (root, d, emit, init) {
+    var ins = all(root, 'input.mq-input');
+    function val() { var o = { best: '', worst: '' }; each(ins, function (n) { if (n.checked) o[n.getAttribute('data-side')] = n.value; }); return o; }
+    function paint() {
+      var v = val();
+      each(all(root, '.mq-gr'), function (r) {
+        var id = r.getAttribute('data-row');
+        r.classList.toggle('best', v.best === id); r.classList.toggle('worst', v.worst === id);
+      });
+      each(ins, function (n) { n.closest('.mq-cell').classList.toggle('on', n.checked); });
+    }
+    each(ins, function (n) {
+      n.addEventListener('change', function () {
+        var side = n.getAttribute('data-side');
+        each(ins, function (m) { if (m.getAttribute('data-side') !== side && m.value === n.value) m.checked = false; });
+        paint(); emit(val());
+      });
+    });
+    if (init) each(ins, function (n) { n.checked = init[n.getAttribute('data-side')] === n.value; });
+    paint();
+  };
+
+  B.text = function (root, d, emit, init) {
+    var t = root.querySelector('textarea,input'), c = root.querySelector('[data-count]'), max = +t.getAttribute('maxlength') || 0;
+    function count() { if (c) c.textContent = max - t.value.length; }
+    if (init) t.value = init;
+    t.addEventListener('input', function () { count(); emit(t.value); });
+    count();
+  };
+
+  B.fields = function (root, d, emit, init) {
+    var ins = all(root, 'input.mq-fld');
+    function val() { var o = {}; each(ins, function (n) { o[n.getAttribute('data-row')] = n.value; }); return o; }
+    if (init) each(ins, function (n) { var v = init[n.getAttribute('data-row')]; if (v) n.value = v; });
+    each(ins, function (n) {
+      n.addEventListener('input', function () { n.closest('.mq-r').classList.toggle('on', !!n.value); emit(val()); });
+      n.closest('.mq-r').classList.toggle('on', !!n.value);
+    });
+  };
+
+  B.number = function (root, d, emit, init, op) {
+    var ins = all(root, 'input.mq-num'), boxes = all(root, '.mq-sumbox'), target = +root.getAttribute('data-target') || 0;
+    var asc = root.hasAttribute('data-asc'), warn = root.querySelector('[data-warn]'), donut = root.querySelector('[data-donut]');
+    function num(n) { if (n.type === 'range') return n.classList.contains('set') ? +n.value : ''; return n.value === '' || n.value === '.' ? '' : parseFloat(n.value); }
+    function ring(vals, tot) {
+      var NS = 'http://www.w3.org/2000/svg', base = Math.max(target || 0, tot) || 1, acc = 0;
+      each(all(donut, '.seg'), function (c) { donut.removeChild(c); });
+      each(vals, function (v) {
+        if (!v.v) return;
+        var c = document.createElementNS(NS, 'circle'), pct = v.v / base * 100;
+        c.setAttribute('class', 'seg'); c.setAttribute('cx', 21); c.setAttribute('cy', 21); c.setAttribute('r', 15.915);
+        c.setAttribute('fill', 'none'); c.setAttribute('stroke', v.c); c.setAttribute('stroke-width', 6);
+        c.setAttribute('stroke-dasharray', pct + ' ' + (100 - pct)); c.setAttribute('stroke-dashoffset', 25 - acc);
+        donut.appendChild(c); acc += pct;
+      });
+    }
+    function paint() {
+      var o = {}, tot = 0, by = {}, hi = null, bad = false, seg = [];
+      each(ins, function (n) {
+        var v = num(n), c = n.getAttribute('data-col') || '';
+        seg.push({ v: v === '' ? 0 : v, c: n.getAttribute('data-color') });
+        if (asc) {
+          var b = v !== '' && hi !== null && !(v > hi);
+          n.closest('.mq-r').classList.toggle('bad', b); if (b) bad = true;
+          if (v !== '' && (hi === null || v > hi)) hi = v;
+        }
+        o[n.getAttribute('data-row')] = v;
+        if (v !== '') { tot += v; by[c] = (by[c] || 0) + v; }
+        if (n.type === 'range') {
+          var b = n.closest('.mq-r').querySelector('[data-v]');
+          if (b) b.textContent = v === '' ? '–' : v + d.unit;
+          n.style.setProperty('--p', v === '' ? '0%' : ((v - n.min) / ((n.max - n.min) || 1) * 100) + '%');
+        }
+      });
+      if (warn) warn.hidden = !bad;
+      if (donut) ring(seg, tot);
+      each(boxes, function (bx) {
+        var c = bx.getAttribute('data-col'), sm = c ? (by[c] || 0) : tot, t = bx.querySelector('[data-total]'), bar = bx.querySelector('[data-bar]');
+        if (t) t.textContent = sm;
+        bx.classList.toggle('ok', !!target && sm === target);
+        bx.classList.toggle('over', !!target && sm > target);
+        if (bar) bar.style.width = (target ? Math.min(100, sm / target * 100) : 0) + '%';
+      });
+      return o;
+    }
+    each(ins, function (n) {
+      n.addEventListener('input', function () {
+        if (n.type === 'range') n.classList.add('set');
+        else if (n.hasAttribute('data-dec')) n.value = n.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        else n.value = n.value.replace(/[^0-9]/g, '');
+        emit(paint());
+      });
+    });
+    each(all(root, '[data-step]'), function (b) {
+      b.addEventListener('click', function () {
+        var n = b.closest('.mq-r').querySelector('input.mq-num');
+        n.value = Math.max(0, (+n.value || 0) + (+b.getAttribute('data-step'))); emit(paint());
+      });
+    });
+    if (init) each(ins, function (n) {
+      var v = init[n.getAttribute('data-row')];
+      if (v !== undefined && v !== null && v !== '') { n.value = v; if (n.type === 'range') n.classList.add('set'); }
+    });
+    var filled = false;
+    if (op.zero) each(ins, function (n) { if (n.type !== 'range' && n.value === '') { n.value = '0'; filled = true; } });
+    var first = paint();
+    if (filled) emit(first);
+  };
+
+  B.cart = function (root, d, emit, init, op) {
+    var prods = all(root, '.mq-prod'), lines = root.querySelector('[data-lines]'), budget = +d.budget || 0, maxQ = +d.maxQty || 9;
+    function inp(p) { return p.querySelector('input.mq-num'); }
+    function q(p) { return +inp(p).value || 0; }
+    function pr(p) { return +p.getAttribute('data-price') || 0; }
+    function money(v) { return (v < -1e-9 ? '-' : '') + d.currency + Math.abs(v).toFixed(d.decimals); }
+    function total() { var t = 0; each(prods, function (p) { t += q(p) * pr(p); }); return t; }
+    function bump(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function paint() {
+      var o = {}, cnt = 0, t = 0, h = '';
+      each(prods, function (p) {
+        var n = q(p), id = p.getAttribute('data-row');
+        p.classList.toggle('in', n > 0); o[id] = n > 0 ? n : (op.zero ? 0 : ''); cnt += n; t += n * pr(p);
+        if (n > 0) h += '<li><span class="mq-ln">' + p.querySelector('.mq-pn').innerHTML + '</span><span class="mq-lq">&times;' + n +
+          '</span><b>' + esc(money(n * pr(p))) + '</b><button type="button" class="mq-rm" data-rm="' + esc(id) + '" aria-label="' + esc(d.lang.remove) + '">&times;</button></li>';
+      });
+      lines.innerHTML = h || '<li class="mq-none">' + esc(d.lang.empty) + '</li>';
+      root.querySelector('[data-count]').textContent = cnt;
+      root.querySelector('[data-sum]').textContent = money(t);
+      if (budget) {
+        var left = budget - t, bar = root.querySelector('[data-bar]');
+        root.querySelector('[data-left]').textContent = money(left);
+        if (bar) bar.style.width = Math.min(100, t / budget * 100) + '%';
+        root.classList.toggle('over', left < -1e-9);
+        each(prods, function (p) { p.classList.toggle('cant', pr(p) > left + 1e-9); });
+      }
+      return o;
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-step]'), r = e.target.closest('[data-rm]');
+      if (b) {
+        var p = b.closest('.mq-prod'), st = +b.getAttribute('data-step'), n = q(p) + st;
+        if (st > 0 && (n > maxQ || (budget && total() + pr(p) > budget + 1e-9))) { bump(p, 'shake'); return; }
+        inp(p).value = Math.max(0, n) || ''; emit(paint());
+        if (st > 0) bump(root.querySelector('.mq-bh'), 'pop');
+      } else if (r) {
+        inp(root.querySelector('.mq-prod[data-row="' + r.getAttribute('data-rm') + '"]')).value = ''; emit(paint());
+      }
+    });
+    each(prods, function (p) {
+      inp(p).addEventListener('input', function () {
+        var n = Math.min(+inp(p).value.replace(/[^0-9]/g, '') || 0, maxQ), others = 0;
+        each(prods, function (x) { if (x !== p) others += q(x) * pr(x); });
+        if (budget && pr(p)) n = Math.max(0, Math.min(n, Math.floor((budget - others) / pr(p) + 1e-9)));
+        inp(p).value = n || ''; emit(paint());
+      });
+    });
+    if (init) each(prods, function (p) { var v = init[p.getAttribute('data-row')]; if (v) inp(p).value = v; });
+    paint();
+  };
+
+  B.swipe = function (root, d, emit, init) {
+    var cards = all(root, '.mq-gr'), prog = root.querySelector('[data-progress]'), undo = root.querySelector('[data-undo]'),
+        cv = d.cols.map(function (c) { return c.colValue; }), hist = [], drag = null;
+    function ans(c) { return c.querySelector('input:checked'); }
+    function left() { return cards.filter(function (c) { return !ans(c); }); }
+    function val() { var o = {}; each(cards, function (c) { var a = ans(c); o[c.getAttribute('data-row')] = a ? [a.value] : []; }); return o; }
+    function paint() {
+      var l = left();
+      each(cards, function (c) {
+        c.classList.toggle('cur', c === l[0]); c.classList.toggle('nx', c === l[1]);
+        c.classList.remove('fly-l', 'fly-r', 'fly-u', 'sl', 'sr'); c.style.transform = '';
+      });
+      root.classList.toggle('all', !l.length);
+      if (prog) prog.textContent = Math.min(cards.length - l.length + 1, cards.length) + ' / ' + cards.length;
+      if (undo) undo.disabled = !hist.length;
+    }
+    function choose(col) {
+      var c = left()[0]; if (!c) return;
+      var i = cv.indexOf(col);
+      c.style.transform = ''; c.classList.add(i === 0 ? 'fly-l' : i === cv.length - 1 ? 'fly-r' : 'fly-u');
+      setTimeout(function () { c.querySelector('input[value="' + col + '"]').checked = true; hist.push(c); paint(); emit(val()); }, 230);
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-col]');
+      if (b) choose(b.getAttribute('data-col'));
+      if (e.target.closest('[data-undo]') && hist.length) { each(all(hist.pop(), 'input'), function (n) { n.checked = false; }); paint(); emit(val()); }
+    });
+    root.addEventListener('pointerdown', function (e) {
+      var c = e.target.closest('.mq-gr.cur'); if (!c) return;
+      drag = { c: c, x: e.clientX }; try { c.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      drag.c.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 18 + 'deg)';
+      drag.c.classList.toggle('sl', dx < -40); drag.c.classList.toggle('sr', dx > 40);
+    });
+    function end(e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, c = drag.c; drag = null;
+      if (dx < -90) choose(cv[0]); else if (dx > 90) choose(cv[cv.length - 1]);
+      else { c.style.transform = ''; c.classList.remove('sl', 'sr'); }
+    }
+    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    if (init) each(cards, function (c) {
+      var a = init[c.getAttribute('data-row')] || [];
+      each(all(c, 'input'), function (n) { n.checked = a.indexOf(n.value) > -1; });
+      if (ans(c)) hist.push(c);
+    });
+    paint();
+  };
+
+  B.hl = function (root, d, emit, init) {
+    var segs = all(root, '.mq-gr');
+    function val() { var o = {}; each(segs, function (s) { var r = s.getAttribute('data-row'); o[r] = []; each(all(s, 'input'), function (n) { if (n.checked) o[r].push(n.value); }); }); return o; }
+    function paint() {
+      each(segs, function (s) {
+        var k = -1; each(all(s, 'input'), function (n, i) { if (n.checked) k = i; });
+        s.className = s.className.replace(/\s*\bk\d\b/g, ''); if (k > -1) s.className += ' k' + (k + 1);
+        s.setAttribute('aria-pressed', k > -1 ? 'true' : 'false');
+      });
+    }
+    function cycle(s) {
+      var ins = all(s, 'input'), k = -1;
+      each(ins, function (n, i) { if (n.checked) k = i; n.checked = false; });
+      if (k + 1 < ins.length) ins[k + 1].checked = true;
+      paint(); emit(val());
+    }
+    each(segs, function (s) {
+      s.addEventListener('click', function () { cycle(s); });
+      s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycle(s); } });
+    });
+    if (init) each(segs, function (s) { var a = init[s.getAttribute('data-row')] || []; each(all(s, 'input'), function (n) { n.checked = a.indexOf(n.value) > -1; }); });
+    paint();
+  };
+
+  B.heat = function (root, d, emit, init) {
+    var box = root.querySelector('.mq-img'), pins = root.querySelector('.mq-pins'), max = +root.getAttribute('data-max') || 3, pts = [];
+    function val() { return pts.map(function (p) { return p[0] + ',' + p[1]; }).join(';'); }
+    function paint() {
+      pins.innerHTML = '';
+      each(pts, function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mq-pin'; b.style.left = p[0] + '%'; b.style.top = p[1] + '%';
+        b.textContent = i + 1; b.setAttribute('data-i', i); b.setAttribute('aria-label', d.lang.remove + ' ' + (i + 1));
+        pins.appendChild(b);
+      });
+      root.querySelector('[data-n]').textContent = pts.length;
+      root.classList.toggle('full', pts.length >= max);
+    }
+    box.addEventListener('click', function (e) {
+      var pin = e.target.closest('.mq-pin');
+      if (pin) { pts.splice(+pin.getAttribute('data-i'), 1); paint(); emit(val()); return; }
+      if (pts.length >= max) return;
+      var r = box.getBoundingClientRect();
+      pts.push([+((e.clientX - r.left) / r.width * 100).toFixed(1), +((e.clientY - r.top) / r.height * 100).toFixed(1)]);
+      paint(); emit(val());
+    });
+    var cl = root.querySelector('[data-clear]');
+    if (cl) cl.addEventListener('click', function () { pts = []; paint(); emit(val()); });
+    if (init) each(String(init).split(';'), function (s) { var a = s.split(','); if (a.length === 2 && a[0] !== '') pts.push([+a[0], +a[1]]); });
+    paint();
+  };
+
+  B.rank = function (root, d, emit, init) {
+    if (root.hasAttribute('data-drag')) return dragRank(root, d, emit, init);
+    var groups = all(root, '.mq-rcol'), max = +root.getAttribute('data-max') || 0;
+    if (!groups.length) groups = [root];
+    var G = groups.map(function (g) { var it = all(g, '.mq-item'); return { items: it, order: [], max: max || it.length }; });
+    function paint() {
+      var o = {};
+      each(G, function (g) {
+        each(g.items, function (x) {
+          var id = x.getAttribute('data-id'), i = g.order.indexOf(id);
+          x.classList.toggle('on', i > -1); x.classList.toggle('off', i === -1 && g.order.length === g.max);
+          x.querySelector('[data-rank]').textContent = i > -1 ? i + 1 : '';
+          o[id] = i > -1 ? i + 1 : '';
+        });
+      });
+      return o;
+    }
+    each(G, function (g) {
+      each(g.items, function (x) {
+        x.addEventListener('click', function () {
+          var id = x.getAttribute('data-id'), i = g.order.indexOf(id);
+          if (i > -1) g.order.splice(i, 1); else if (g.order.length < g.max) g.order.push(id);
+          emit(paint());
+        });
+      });
+      if (init) {
+        g.order = g.items.map(function (x) { return x.getAttribute('data-id'); })
+          .filter(function (k) { return init[k] !== '' && init[k] != null; });
+        g.order.sort(function (a, b) { return init[a] - init[b]; });
+      }
+    });
+    var cl = root.querySelector('[data-clear]');
+    if (cl) cl.addEventListener('click', function () { each(G, function (g) { g.order = []; }); emit(paint()); });
+    paint();
+  };
+
+  function dragRank(root, d, emit, init) {
+    var lists = all(root, '.mq-items'), drg = null;
+    function val() {
+      var o = {};
+      each(lists, function (l) { each(all(l, '.mq-item'), function (x, i) { o[x.getAttribute('data-id')] = i + 1; }); });
+      return o;
+    }
+    function paint() { each(lists, function (l) { each(all(l, '.mq-item'), function (x, i) { x.querySelector('[data-rank]').textContent = i + 1; }); }); }
+    function commit() { root.classList.add('set'); paint(); emit(val()); }
+    each(lists, function (list) {
+      if (init) {
+        var ids = all(list, '.mq-item').map(function (x) { return x.getAttribute('data-id'); })
+          .filter(function (k) { return init[k] !== '' && init[k] != null; });
+        ids.sort(function (a, b) { return init[a] - init[b]; });
+        each(ids, function (id) { list.appendChild(list.querySelector('[data-id="' + id + '"]')); });
+        if (ids.length) root.classList.add('set');
+      }
+      list.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-move]'); if (!b) return;
+        var x = b.closest('.mq-item'), m = +b.getAttribute('data-move');
+        if (m < 0 && x.previousElementSibling) list.insertBefore(x, x.previousElementSibling);
+        else if (m > 0 && x.nextElementSibling) list.insertBefore(x.nextElementSibling, x);
+        commit(); b.focus();
+      });
+      list.addEventListener('pointerdown', function (e) {
+        var h = e.target.closest('.mq-grip'); if (!h) return;
+        e.preventDefault();
+        drg = { x: h.closest('.mq-item'), y: e.clientY, list: list };
+        drg.x.classList.add('drag');
+        try { h.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      list.addEventListener('pointermove', function (e) {
+        if (!drg || drg.list !== list) return;
+        var x = drg.x, dy = e.clientY - drg.y, pr = x.previousElementSibling, nx = x.nextElementSibling, t0 = x.offsetTop;
+        if (nx && dy > nx.offsetHeight / 2) list.insertBefore(nx, x);
+        else if (pr && -dy > pr.offsetHeight / 2) list.insertBefore(x, pr);
+        drg.y += x.offsetTop - t0;
+        x.style.transform = 'translateY(' + (e.clientY - drg.y) + 'px)';
+        paint();
+      });
+      function end() { if (!drg || drg.list !== list) return; drg.x.style.transform = ''; drg.x.classList.remove('drag'); drg = null; commit(); }
+      list.addEventListener('pointerup', end); list.addEventListener('pointercancel', end);
+    });
+    paint();
+  }
+
+  /* ---------------- mount ---------------- */
+  function mount(cfg) {
+    var el = typeof cfg.el === 'string' ? document.querySelector(cfg.el) : cfg.el;
+    var tpl = cfg.tpl.charAt(0) === '#' ? document.querySelector(cfg.tpl).innerHTML : cfg.tpl;
+    var op = cfg.opts || {}, data = prep(cfg.data, op), nat = cfg.native;
+    el.innerHTML = Mustache.render(tpl, data);
+    var root = el.firstElementChild, api = { el: el, root: root, data: data, value: null };
+    var th = {}, k;
+    for (k in THEME) th[k] = THEME[k];
+    if (op.theme) for (k in op.theme) th[k] = op.theme[k];
+    if (op.accent) th.accent = op.accent;
+    if (th.accent) { root.style.setProperty('--a', th.accent); if (!th.soft && soft(th.accent)) root.style.setProperty('--soft', soft(th.accent)); }
+    if (th.soft) root.style.setProperty('--soft', th.soft);
+    if (th.ink) root.style.setProperty('--ink', th.ink);
+    if (th.line) root.style.setProperty('--line', th.line);
+    if (th.muted) root.style.setProperty('--mut', th.muted);
+    if (th.radius != null && th.radius !== '') root.style.setProperty('--mq-rs', th.radius);
+    if (th.size) root.style.setProperty('--mq-fs', th.size + 'px');
+    if (th.font) root.style.fontFamily = th.font;
+    if (op.cls) root.className += ' ' + op.cls;
+    if (op.css) {
+      var sid = 'mq-css-' + data.qid, se = document.getElementById(sid);
+      if (!se) { se = document.createElement('style'); se.id = sid; document.head.appendChild(se); }
+      se.textContent = op.css;
+    }
+    if (op.cols) root.style.setProperty('--mq-cols', op.cols);
+    function emit(v, extra) {
+      api.value = v;
+      if (nat) nat.sync(v, extra || {});
+      if (cfg.onChange) cfg.onChange(v, extra || {}, api);
+      evt(root, 'mq:change', { qid: data.qid, value: v, extra: extra || {} });
+    }
+    B[root.getAttribute('data-kind')](root, data, emit, nat ? nat.state : cfg.value, op, nat ? nat.other : cfg.other);
+    if (nat && nat.errors && nat.errors.length) {
+      each(nat.errors, function (k) {
+        var n = k === '_q' ? root : root.querySelector('[data-id="' + k + '"],[data-row="' + k + '"]'),
+            w = n && (k === '_q' ? root : n.closest('.mq-opt,.mq-r,.mq-gr,.mq-item,.mq-prod,td') || n);
+        if (w) w.classList.add('mq-err');
+      });
+      var clr = function (e) { var w = e.target.closest && e.target.closest('.mq-err'); if (w) w.classList.remove('mq-err'); };
+      root.addEventListener('change', clr); root.addEventListener('input', clr); root.addEventListener('click', clr);
+    }
+    if (op.readOnly) {
+      root.classList.add('mq-ro');
+      each(all(root, 'input,select,textarea,button'), function (n) { n.disabled = true; });
+    }
+    return api;
+  }
+
+  /* ---------------- Decipher bridge ---------------- */
+  function decipher(qid, kind) {
+    var q = document.getElementById('question_' + qid);
+    if (!q) return null;
+    function tx(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+    function lel(n) {
+      var l = n.id && q.querySelector('label[for="' + n.id + '"]');
+      if (l && (tx(l) || l.querySelector('img'))) return l;
+      var tr = n.closest('tr'), h = tr && tr.querySelector('.row-legend');
+      return h || n.closest('.element');
+    }
+    function rich(e, drop) {
+      if (!e) return '';
+      var c = e.cloneNode(true);
+      each(all(c, 'input,select,textarea,button,script,style,[class*="fir-"]' + (drop ? ',' + drop : '')), function (x) { x.parentNode.removeChild(x); });
+      return c.innerHTML.replace(/\s+/g, ' ').trim();
+    }
+    function lab(n) { return rich(lel(n)); }
+    function pic(n) { var e = lel(n), i = e && e.querySelector('img'); return i ? i.getAttribute('src') : ''; }
+    function key(n) { return n.id || (n.name + '_' + n.value); }
+    function setv(n, v) { v = v == null ? '' : String(v); if (n.value !== v) { n.value = v; fire(n); } }
+    function setc(n, on) {
+      if (n.checked === on) return;
+      if (n.type === 'radio' && !on) { n.checked = false; fire(n, ['change']); return; }
+      n.click();
+      if (n.checked !== on) { n.checked = on; fire(n, ['change']); }
+    }
+    function errOf(n) { return !!(n && n.closest('.element.hasError, tr.hasError, td.hasError')); }
+    var err = [];
+    var area = q.querySelector('.answers') || q.querySelector('table'), d = { qid: qid }, st = null, oth = null, sync;
+
+    if (kind === 'single' || kind === 'multi') {
+      var ns = all(q, 'input[type=radio],input[type=checkbox]'), oe = {};
+      d.options = ns.map(function (n) {
+        var w = n.closest('.element') || n, box = n.closest('tr') || n.closest('.element'),
+            t = box && box.querySelector('input[type=text],textarea'), o = { id: key(n), value: n.value, label: lab(n) };
+        if (pic(n)) o.img = pic(n);
+        if (/exclusive|noanswer/.test(n.className + ' ' + w.className)) o.exclusive = true;
+        if (t) { o.open = true; oe[o.id] = t; }
+        return o;
+      });
+      st = ns.filter(function (n) { return n.checked; }).map(key);
+      oth = {};
+      for (var k in oe) { if (st.indexOf(k) > -1) oth[k] = oe[k].value; else if (oe[k].value) setv(oe[k], ''); }
+      each(ns, function (n) { if (errOf(n)) err.push(key(n)); });
+      sync = function (a, x) {
+        each(ns, function (n) { if (a.indexOf(key(n)) === -1) setc(n, false); });
+        each(ns, function (n) { if (a.indexOf(key(n)) > -1) setc(n, true); });
+        for (var id in oe) { var v = a.indexOf(id) > -1 && x && x.other ? (x.other[id] || '') : ''; setv(oe[id], v); }
+      };
+    } else if (kind === 'grid' || kind === 'maxdiff') {
+      var hr = q.querySelector('tr.col-legend-row') || (q.querySelector('.col-legend') || {}).parentNode, map = {};
+      var heads = hr ? all(hr, '.col-legend').map(function (e) { return rich(e); }) : [];
+      d.rows = [];
+      each(all(q, 'tr'), function (tr) {
+        var ins = all(tr, 'input[type=radio],input[type=checkbox]'); if (!ins.length) return;
+        var lg = all(tr, '.row-legend'), rid = 'r' + (d.rows.length + 1);
+        map[rid] = ins;
+        if (tr.classList.contains('hasError') || ins.some(errOf)) err.push(rid);
+        d.rows.push({ rowId: rid, rowLabel: rich(lg[0]), rowRight: lg.length > 1 ? rich(lg[lg.length - 1]) : '' });
+      });
+      if (kind === 'maxdiff') {
+        d.bestLabel = strip(heads[0]) || null; d.worstLabel = strip(heads[heads.length - 1]) || null;
+        st = { best: '', worst: '' };
+        Object.keys(map).forEach(function (r) { if (map[r][0].checked) st.best = r; if (map[r][1] && map[r][1].checked) st.worst = r; });
+        sync = function (o) {
+          Object.keys(map).forEach(function (r) { if (o.best !== r) setc(map[r][0], false); if (map[r][1] && o.worst !== r) setc(map[r][1], false); });
+          Object.keys(map).forEach(function (r) { if (o.best === r) setc(map[r][0], true); if (map[r][1] && o.worst === r) setc(map[r][1], true); });
+        };
+      } else {
+        d.cols = heads.map(function (h, i) { return { colValue: 'c' + (i + 1), colLabel: h }; });
+        if (!d.cols.length && d.rows.length) d.cols = map.r1.map(function (n, i) { return { colValue: 'c' + (i + 1), colLabel: n.value }; });
+        st = {};
+        Object.keys(map).forEach(function (r) { st[r] = []; each(map[r], function (n, i) { if (n.checked) st[r].push('c' + (i + 1)); }); });
+        sync = function (o) {
+          Object.keys(map).forEach(function (r) { each(map[r], function (n, i) { if ((o[r] || []).indexOf('c' + (i + 1)) === -1) setc(n, false); }); });
+          Object.keys(map).forEach(function (r) { each(map[r], function (n, i) { if ((o[r] || []).indexOf('c' + (i + 1)) > -1) setc(n, true); }); });
+        };
+      }
+    } else if (kind === 'select') {
+      var s = q.querySelector('select');
+      var ph = [].slice.call(s.options).filter(function (o) { return o.value === '' || o.value === '-1'; })[0];
+      if (ph && ph.text.trim()) d.selectText = ph.text.trim();
+      d.options = [].slice.call(s.options).filter(function (o) { return o !== ph && o.value !== ''; })
+        .map(function (o) { return { id: o.value, value: o.value, label: o.text.trim() }; });
+      st = s.value === (ph && ph.value) ? '' : s.value;
+      sync = function (v) { setv(s, v === '' && ph ? ph.value : v); };
+      if (errOf(s) || q.classList.contains('hasError')) err.push('_q');
+    } else if (kind === 'text') {
+      var t = q.querySelector('textarea,input[type=text]');
+      d.maxlen = +t.getAttribute('maxlength') || 500; st = t.value; sync = function (v) { setv(t, v); };
+      if (q.classList.contains('hasError')) err.push('_q');
+    } else {
+      var nm = {}, ch = q.querySelector('tr.col-legend-row') || (q.querySelector('.col-legend') || {}).parentNode,
+          cl = ch ? all(ch, '.col-legend').map(function (e) { return rich(e); }) : [], ok = function (n) { return !n.readOnly && !n.disabled && !n.closest('.sq-autosum'); };
+      d.rows = []; st = {};
+      var trs = all(q, 'tr').filter(function (tr) { return all(tr, 'input[type=text],input[type=number],textarea').filter(ok).length; });
+      if (cl.length > 1 && trs.length) {
+        d.cols = cl.map(function (h, i) { return { colValue: 'c' + (i + 1), colLabel: h }; });
+        each(trs, function (tr) {
+          var rid = 'r' + (d.rows.length + 1);
+          d.rows.push({ rowId: rid, rowLabel: rich(tr.querySelector('.row-legend')) });
+          each(all(tr, 'input[type=text],input[type=number],textarea').filter(ok), function (n, i) { var k = rid + '.c' + (i + 1); nm[k] = n; st[k] = n.value; if (errOf(n)) err.push(k); });
+        });
+      } else each(all(q, 'input[type=text],input[type=number],textarea').filter(ok), function (n) {
+        var rid = 'r' + (d.rows.length + 1), e = lel(n), pe = e && e.querySelector('[data-price]'), row = { rowId: rid, rowLabel: rich(e, '[data-price]') };
+        nm[rid] = n; st[rid] = n.value;
+        if (errOf(n)) err.push(rid);
+        if (pic(n)) row.img = pic(n);
+        if (pe) row.price = parseFloat(pe.getAttribute('data-price'));
+        d.rows.push(row);
+      });
+      sync = function (o) { Object.keys(nm).forEach(function (r) { setv(nm[r], o[r]); }); };
+    }
+    var el = document.createElement('div'); el.className = 'mq-host';
+    if (area) { area.style.display = 'none'; area.parentNode.insertBefore(el, area.nextSibling); } else q.appendChild(el);
+    return { el: el, data: d, state: st, other: oth, sync: sync, question: q, errors: err };
+  }
+
+  /* ---------------- library API ---------------- */
+  function addCss(t) { var s = document.createElement('style'); s.appendChild(document.createTextNode(t)); document.head.appendChild(s); }
+  function css(name) {
+    if (!done._base && BASE) { addCss(BASE); done._base = 1; }
+    if (!done[name] && REG[name].css) { addCss(REG[name].css); done[name] = 1; }
+  }
+  function use(target, name, opts) {
+    var L = REG[name]; opts = opts || {};
+    if (!L) { if (window.console) console.warn('MQ: unknown layout ' + name); return null; }
+    css(name);
+    if (opts.data) {
+      var el = typeof target === 'string' ? document.querySelector(target) : target;
+      return el ? mount({ el: el, tpl: opts.tpl || L.tpl, data: opts.data, opts: opts, onChange: opts.onChange }) : null;
+    }
+    var nat = decipher(target, L.kind);
+    if (!nat) return null;
+    if (opts.noneLast && nat.data.options && nat.data.options.length) nat.data.options[nat.data.options.length - 1].exclusive = true;
+    each(['lowLabel', 'highLabel', 'bestLabel', 'worstLabel', 'target', 'step', 'max', 'lo', 'hi', 'unit', 'maxlen', 'currency', 'decimals', 'budget', 'maxQty', 'img'], function (k) {
+      if (opts[k] != null) nat.data[k] = opts[k];
+    });
+    return mount({ el: nat.el, tpl: opts.tpl || L.tpl, data: nat.data, native: nat, opts: opts, onChange: opts.onChange });
+  }
+  function parse(s) {
+    var o = {};
+    each(String(s || '').split(';'), function (p) {
+      var i = p.indexOf(':'); if (i < 1) return;
+      var k = p.slice(0, i).trim(), v = p.slice(i + 1).trim();
+      o[k] = v === 'true' ? true : v === 'false' ? false : (v !== '' && !isNaN(v) ? +v : v);
+    });
+    return o;
+  }
+  function auto(label) {
+    var c = (window.csLogicConfigs || {})[label]; if (!c) return null;
+    var a = c.attrs || c, name = a['cs:mq'] || c['cs:mq'];
+    return name ? use(label, name, parse(a['cs:mqopt'] || c['cs:mqopt'])) : null;
+  }
+
+  return {
+    mount: mount, decipher: decipher, use: use, auto: auto, parse: parse, lang: DEF,
+    base: function (t) { BASE = t; },
+    register: function (o) { for (var k in o) REG[k] = o[k]; },
+    theme: function (t) { THEME = t || {}; },
+    get: function (name) { return REG[name]; },
+    layouts: function () { return Object.keys(REG); }
+  };
+})();
+  window.MQ.base(".mq.mq.mq{--a:#1240e0;--ink:#1b1f2a;--line:#d5dae5;--soft:#e7ecfc;--mut:#5d6677;--ok:#0f8a4b;--bad:#c62828;color:var(--ink);font-size:var(--mq-fs,15px);line-height:1.4}\n.mq.mq.mq *{box-sizing:border-box}\n.mq.mq.mq{position:relative;max-width:100%;overflow-wrap:break-word}\n.mq.mq.mq.mq-wide{max-width:none}\n.mq.mq.mq img{max-width:100%;height:auto}\n.mq.mq.mq .mq-oe.show{display:block}\n.mq.mq.mq .mq-input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}\n.mq.mq.mq .mq-opt,.mq.mq.mq .mq-cell{cursor:pointer;-webkit-tap-highlight-color:transparent}\n.mq.mq.mq .mq-opt:has(.mq-input:focus-visible),.mq.mq.mq .mq-cell:has(.mq-input:focus-visible){outline:2px solid var(--a);outline-offset:2px}\n.mq.mq.mq .mq-opt,.mq.mq.mq .mq-cell,.mq.mq.mq .mq-r,.mq.mq.mq .mq-item{position:relative}\n.mq.mq.mq .mq-err{box-shadow:0 0 0 2px var(--bad);border-color:var(--bad)}\n.mq.mq.mq.mq-err{box-shadow:none;border-radius:calc(8px * var(--mq-rs,1));outline:2px solid var(--bad);outline-offset:6px}\n.mq.mq.mq .mq-opt.off{opacity:.45;cursor:not-allowed}\n.mq.mq.mq.mq-ro{pointer-events:none;opacity:.8}\n.mq.mq.mq .mq-mark{flex:none;width:20px;height:20px;border:2px solid #b8bfcc;border-radius:50%;display:grid;place-items:center;background:#fff;transition:border-color .15s,background .15s}\n.mq.mq.mq .mq-mark.sq{border-radius:calc(5px * var(--mq-rs,1))}\n.mq.mq.mq .on .mq-mark{border-color:var(--a)}\n.mq.mq.mq .on .mq-mark::after{content:\"\";width:10px;height:10px;border-radius:50%;background:var(--a)}\n.mq.mq.mq .on .mq-mark.sq{background:var(--a)}\n.mq.mq.mq .on .mq-mark.sq::after{width:5px;height:10px;border-radius:0;background:none;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}\n.mq.mq.mq .mq-oe{display:none;flex-basis:100%;width:100%;margin-top:8px;padding:9px 11px;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));background:#fff}\n.mq.mq.mq .on .mq-oe{display:block}\n.mq.mq.mq .mq-oe:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq .mq-rng{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer}\n.mq.mq.mq .mq-rng::-webkit-slider-runnable-track{height:6px;border-radius:calc(3px * var(--mq-rs,1));background:linear-gradient(90deg,var(--a) var(--p,0%),var(--line) var(--p,0%))}\n.mq.mq.mq .mq-rng::-moz-range-track{height:6px;border-radius:calc(3px * var(--mq-rs,1));background:var(--line)}\n.mq.mq.mq .mq-rng.set::-moz-range-progress{height:6px;border-radius:calc(3px * var(--mq-rs,1));background:var(--a)}\n.mq.mq.mq .mq-rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--a);box-shadow:0 2px 6px rgba(20,30,60,.25)}\n.mq.mq.mq .mq-rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--a)}\n.mq.mq.mq .mq-rng:not(.set)::-webkit-slider-thumb{border-color:#b8bfcc}\n.mq.mq.mq .mq-rng:not(.set)::-moz-range-thumb{border-color:#b8bfcc}\n.mq.mq.mq .mq-tot{display:flex;justify-content:space-between;padding:12px 0 8px;font-weight:600}\n.mq.mq.mq .mq-trk{height:6px;border-radius:calc(3px * var(--mq-rs,1));background:var(--soft);overflow:hidden}\n.mq.mq.mq .mq-trk i{display:block;height:100%;width:0;background:var(--a);transition:width .2s}\n.mq.mq.mq .mq-sumbox.ok b{color:var(--ok)}.mq.mq.mq .mq-sumbox.ok .mq-trk i{background:var(--ok)}\n.mq.mq.mq .mq-sumbox.over b{color:var(--bad)}.mq.mq.mq .mq-sumbox.over .mq-trk i{background:var(--bad)}\n.mq.mq.mq .mq-mx{width:100%}\n.mq.mq.mq .mq-mx table{width:100%;border-collapse:collapse;table-layout:fixed}\n.mq.mq.mq .mq-mx th,.mq.mq.mq .mq-mx td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;overflow-wrap:anywhere}\n.mq.mq.mq .mq-mx thead th{font-size:12.5px;font-weight:600;color:var(--mut);vertical-align:bottom}\n.mq.mq.mq .mq-mx tbody th,.mq.mq.mq .mq-mx tfoot th{width:32%;text-align:left;font-weight:500}\n.mq.mq.mq .mq-mx tfoot th,.mq.mq.mq .mq-mx tfoot td{border-bottom:0;font-weight:600}\n.mq.mq.mq .mq-mx tfoot b{display:block;margin-bottom:4px}\n.mq.mq.mq .mq-mx .mq-cl{display:none}\n.mq.mq.mq .mq-mx input[type=text]{width:100%;max-width:96px;padding:8px;font:inherit;font-size:16px;text-align:center;color:var(--ink);border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));background:#fff}\n.mq.mq.mq .mq-mx input[type=text]:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n@media(max-width:600px){.mq.mq.mq .mq-mx thead{display:none}.mq.mq.mq .mq-mx table,.mq.mq.mq .mq-mx tbody,.mq.mq.mq .mq-mx tfoot,.mq.mq.mq .mq-mx tr,.mq.mq.mq .mq-mx th,.mq.mq.mq .mq-mx td,.mq.mq.mq .mq-mx tbody th,.mq.mq.mq .mq-mx tfoot th{display:block;width:auto}.mq.mq.mq .mq-mx tr{padding:8px 0;border-bottom:1px solid var(--line)}.mq.mq.mq .mq-mx th,.mq.mq.mq .mq-mx td{border:0;padding:4px 0;text-align:left}.mq.mq.mq .mq-mx tbody th{font-weight:600}.mq.mq.mq .mq-mx td{display:flex;align-items:center;justify-content:space-between;gap:10px}.mq.mq.mq .mq-mx .mq-cl{display:inline;font-size:13px;color:var(--mut);font-weight:500}.mq.mq.mq .mq-mx td>.mq-sumbox{flex:0 0 50%}}");
+  window.MQ.register({"single.list":{"kind":"single","css":".mq.mq.mq-list{display:grid;grid-template-columns:repeat(var(--mq-cols,1),minmax(0,1fr));gap:8px;max-width:calc(var(--mq-cols,1) * 300px + 260px)}\n.mq.mq.mq-list .mq-opt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:calc(9px * var(--mq-rs,1));background:#fff;transition:border-color .15s,background .15s}\n.mq.mq.mq-list .mq-opt:hover{border-color:var(--a)}\n.mq.mq.mq-list .mq-opt.on{border-color:var(--a);background:var(--soft)}\n.mq.mq.mq-list .mq-opt.ex{border-style:dashed}\n.mq.mq.mq-list .mq-opt>span:last-of-type{flex:1}\n@media(max-width:600px){.mq.mq.mq-list{grid-template-columns:minmax(0,1fr)}}","tpl":"<div class=\"mq mq-list\" data-kind=\"single\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-mark\"></span><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"multi.list":{"kind":"multi","css":".mq.mq.mq-list{display:grid;grid-template-columns:repeat(var(--mq-cols,1),minmax(0,1fr));gap:8px;max-width:calc(var(--mq-cols,1) * 300px + 260px)}\n.mq.mq.mq-list .mq-opt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:calc(9px * var(--mq-rs,1));background:#fff;transition:border-color .15s,background .15s}\n.mq.mq.mq-list .mq-opt:hover{border-color:var(--a)}\n.mq.mq.mq-list .mq-opt.on{border-color:var(--a);background:var(--soft)}\n.mq.mq.mq-list .mq-opt.ex{border-style:dashed}\n.mq.mq.mq-list .mq-opt>span:last-of-type{flex:1}\n@media(max-width:600px){.mq.mq.mq-list{grid-template-columns:minmax(0,1fr)}}","tpl":"<div class=\"mq mq-list\" data-kind=\"multi\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}><span class=\"mq-mark sq\"></span><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"single.cards":{"kind":"single","css":".mq.mq.mq-cards{display:grid;grid-template-columns:repeat(var(--mq-cols,auto-fill),minmax(150px,1fr));gap:10px}\n.mq.mq.mq-cards .mq-opt{position:relative;display:flex;flex-direction:column;gap:12px;min-height:100px;padding:14px;border:1.5px solid var(--line);border-radius:calc(12px * var(--mq-rs,1));background:#fff;font-weight:500;transition:border-color .15s,box-shadow .15s,transform .15s}\n.mq.mq.mq-cards .mq-opt:hover{border-color:var(--a);transform:translateY(-1px)}\n.mq.mq.mq-cards .mq-opt.on{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-cards .mq-key{width:26px;height:26px;border-radius:calc(7px * var(--mq-rs,1));display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--soft);color:var(--a)}\n.mq.mq.mq-cards .on .mq-key{background:var(--a);color:#fff}\n.mq.mq.mq-cards .mq-mark{position:absolute;top:12px;right:12px}\n.mq.mq.mq-cards .mq-opt.ex{background:#f7f8fb}\n@media(max-width:480px){.mq.mq.mq-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}","tpl":"<div class=\"mq mq-cards\" data-kind=\"single\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-key\">{{key}}</span><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"multi.cards":{"kind":"multi","css":".mq.mq.mq-cards{display:grid;grid-template-columns:repeat(var(--mq-cols,auto-fill),minmax(150px,1fr));gap:10px}\n.mq.mq.mq-cards .mq-opt{position:relative;display:flex;flex-direction:column;gap:12px;min-height:100px;padding:14px;border:1.5px solid var(--line);border-radius:calc(12px * var(--mq-rs,1));background:#fff;font-weight:500;transition:border-color .15s,box-shadow .15s,transform .15s}\n.mq.mq.mq-cards .mq-opt:hover{border-color:var(--a);transform:translateY(-1px)}\n.mq.mq.mq-cards .mq-opt.on{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-cards .mq-key{width:26px;height:26px;border-radius:calc(7px * var(--mq-rs,1));display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--soft);color:var(--a)}\n.mq.mq.mq-cards .on .mq-key{background:var(--a);color:#fff}\n.mq.mq.mq-cards .mq-mark{position:absolute;top:12px;right:12px}\n.mq.mq.mq-cards .mq-opt.ex{background:#f7f8fb}\n@media(max-width:480px){.mq.mq.mq-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}","tpl":"<div class=\"mq mq-cards\" data-kind=\"multi\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}><span class=\"mq-key\">{{key}}</span><span class=\"mq-mark sq\"></span><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"single.pills":{"kind":"single","css":".mq.mq.mq-pills{display:flex;flex-wrap:wrap;gap:8px}\n.mq.mq.mq-pills .mq-opt{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;transition:background .15s,border-color .15s,color .15s}\n.mq.mq.mq-pills .mq-opt:hover{border-color:var(--a)}\n.mq.mq.mq-pills .mq-opt.on{background:var(--a);border-color:var(--a);color:#fff}\n.mq.mq.mq-pills .mq-plus{font-weight:700;color:var(--a);transition:transform .15s}\n.mq.mq.mq-pills .on .mq-plus{color:#fff;transform:rotate(45deg)}\n.mq.mq.mq-pills .mq-opt .mq-oe{flex-basis:auto;width:200px;max-width:100%;margin:0 0 0 4px;padding:5px 12px;border:0;border-radius:999px;font-size:15px;color:var(--ink);background:#fff}\n.mq.mq.mq-pills .mq-opt .mq-oe:focus{box-shadow:0 0 0 2px #fff}\n.mq.mq.mq-pills .mq-opt.on:has(.mq-oe){flex-wrap:wrap;padding-right:8px}\n@media(max-width:480px){.mq.mq.mq-pills .mq-opt .mq-oe{flex-basis:100%;width:100%;margin:6px 0 2px}}","tpl":"<div class=\"mq mq-pills\" data-kind=\"single\">\n  {{#options}}<label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>{{/options}}\n</div>"},"multi.chips":{"kind":"multi","css":".mq.mq.mq-pills{display:flex;flex-wrap:wrap;gap:8px}\n.mq.mq.mq-pills .mq-opt{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;transition:background .15s,border-color .15s,color .15s}\n.mq.mq.mq-pills .mq-opt:hover{border-color:var(--a)}\n.mq.mq.mq-pills .mq-opt.on{background:var(--a);border-color:var(--a);color:#fff}\n.mq.mq.mq-pills .mq-plus{font-weight:700;color:var(--a);transition:transform .15s}\n.mq.mq.mq-pills .on .mq-plus{color:#fff;transform:rotate(45deg)}\n.mq.mq.mq-pills .mq-opt .mq-oe{flex-basis:auto;width:200px;max-width:100%;margin:0 0 0 4px;padding:5px 12px;border:0;border-radius:999px;font-size:15px;color:var(--ink);background:#fff}\n.mq.mq.mq-pills .mq-opt .mq-oe:focus{box-shadow:0 0 0 2px #fff}\n.mq.mq.mq-pills .mq-opt.on:has(.mq-oe){flex-wrap:wrap;padding-right:8px}\n@media(max-width:480px){.mq.mq.mq-pills .mq-opt .mq-oe{flex-basis:100%;width:100%;margin:6px 0 2px}}","tpl":"<div class=\"mq mq-pills\" data-kind=\"multi\">\n  {{#options}}<label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}><span class=\"mq-plus\">+</span><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>{{/options}}\n</div>"},"single.keys":{"kind":"single","css":".mq.mq.mq-keys{display:grid;grid-template-columns:repeat(var(--mq-cols,1),minmax(0,1fr));gap:8px;max-width:calc(var(--mq-cols,1) * 280px + 240px)}\n.mq.mq.mq-keys .mq-opt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid transparent;border-radius:calc(10px * var(--mq-rs,1));background:var(--soft);font-weight:500;transition:background .15s,border-color .15s,color .15s}\n.mq.mq.mq-keys .mq-opt:hover{border-color:var(--a)}\n.mq.mq.mq-keys .mq-key{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--a);border-radius:calc(6px * var(--mq-rs,1));background:#fff;color:var(--a);font-size:12px;font-weight:700}\n.mq.mq.mq-keys .mq-opt.on{background:var(--a);color:#fff}\n@media(max-width:600px){.mq.mq.mq-keys{grid-template-columns:minmax(0,1fr)}}","tpl":"<div class=\"mq mq-keys\" data-kind=\"single\" data-keys>\n  {{#options}}\n  <label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-key\">{{key}}</span><span>{{{label}}}</span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"single.image":{"kind":"single","css":".mq.mq.mq-img{display:grid;grid-template-columns:repeat(var(--mq-cols,auto-fill),minmax(160px,1fr));gap:12px}\n.mq.mq.mq-img .mq-opt{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:calc(12px * var(--mq-rs,1));background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}\n.mq.mq.mq-img .mq-opt:hover{border-color:var(--a);transform:translateY(-2px)}\n.mq.mq.mq-img .mq-opt.on{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-img .mq-pic{display:block;aspect-ratio:4/3;background:#f1f3f8}\n.mq.mq.mq-img .mq-pic img{display:block;width:100%;height:100%;object-fit:cover}\n.mq.mq.mq-img .mq-cp{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:500}\n.mq.mq.mq-img .mq-opt>.mq-oe{width:auto;margin:0 12px 12px}\n@media(max-width:480px){.mq.mq.mq-img{grid-template-columns:repeat(2,minmax(0,1fr))}}","tpl":"<div class=\"mq mq-img\" data-kind=\"single\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-pic\">{{#img}}<img src=\"{{img}}\" alt=\"\">{{/img}}</span><span class=\"mq-cp\"><span class=\"mq-mark\"></span><span>{{{text}}}</span></span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"multi.image":{"kind":"multi","css":".mq.mq.mq-img{display:grid;grid-template-columns:repeat(var(--mq-cols,auto-fill),minmax(160px,1fr));gap:12px}\n.mq.mq.mq-img .mq-opt{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:calc(12px * var(--mq-rs,1));background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}\n.mq.mq.mq-img .mq-opt:hover{border-color:var(--a);transform:translateY(-2px)}\n.mq.mq.mq-img .mq-opt.on{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-img .mq-pic{display:block;aspect-ratio:4/3;background:#f1f3f8}\n.mq.mq.mq-img .mq-pic img{display:block;width:100%;height:100%;object-fit:cover}\n.mq.mq.mq-img .mq-cp{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:500}\n.mq.mq.mq-img .mq-opt>.mq-oe{width:auto;margin:0 12px 12px}\n@media(max-width:480px){.mq.mq.mq-img{grid-template-columns:repeat(2,minmax(0,1fr))}}","tpl":"<div class=\"mq mq-img\" data-kind=\"multi\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}><span class=\"mq-pic\">{{#img}}<img src=\"{{img}}\" alt=\"\">{{/img}}</span><span class=\"mq-cp\"><span class=\"mq-mark sq\"></span><span>{{{text}}}</span></span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"multi.toggles":{"kind":"multi","css":".mq.mq.mq-tgl{display:grid;grid-template-columns:repeat(var(--mq-cols,1),minmax(0,1fr));gap:0 24px;max-width:calc(var(--mq-cols,1) * 300px + 260px)}\n.mq.mq.mq-tgl .mq-opt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}\n.mq.mq.mq-tgl .mq-t{flex:1}\n.mq.mq.mq-tgl .mq-sw{flex:none;position:relative;width:44px;height:26px;border-radius:calc(13px * var(--mq-rs,1));background:#cfd5e1;transition:background .2s}\n.mq.mq.mq-tgl .mq-sw::after{content:\"\";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}\n.mq.mq.mq-tgl .on .mq-sw{background:var(--a)}\n.mq.mq.mq-tgl .on .mq-sw::after{transform:translateX(18px)}\n@media(max-width:600px){.mq.mq.mq-tgl{grid-template-columns:minmax(0,1fr)}}","tpl":"<div class=\"mq mq-tgl\" data-kind=\"multi\">\n  {{#options}}\n  <label class=\"mq-opt{{#exclusive}} ex{{/exclusive}}\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}><span class=\"mq-t\">{{{label}}}</span><span class=\"mq-sw\"></span>{{#open}}<input class=\"mq-oe\" type=\"text\" data-oe=\"{{id}}\" placeholder=\"{{lang.specify}}\" aria-label=\"{{lang.specify}}\">{{/open}}</label>\n  {{/options}}\n</div>"},"select.styled":{"kind":"select","css":".mq.mq.mq-sel{position:relative;max-width:360px}\n.mq.mq.mq-sel select{-webkit-appearance:none;appearance:none;width:100%;font:inherit;font-size:16px;padding:12px 42px 12px 14px;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;color:var(--ink);cursor:pointer}\n.mq.mq.mq-sel select:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-sel.on select{border-color:var(--a)}\n.mq.mq.mq-sel::after{content:\"\";position:absolute;right:17px;top:50%;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}","tpl":"<div class=\"mq mq-sel\" data-kind=\"select\">\n  <select name=\"{{qid}}\" aria-label=\"{{selectText}}\">\n    <option value=\"\">{{selectText}}</option>\n    {{#options}}<option value=\"{{value}}\">{{plain}}</option>{{/options}}\n  </select>\n</div>"},"select.search":{"kind":"select","css":".mq.mq.mq-combo{position:relative;max-width:380px}\n.mq.mq.mq-combo .mq-q{width:100%;font:inherit;font-size:16px;padding:12px 14px 12px 40px;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));color:var(--ink);background:#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235d6677' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E\") no-repeat 14px 50%}\n.mq.mq.mq-combo .mq-q:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-combo .mq-drop{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:240px;overflow:auto;padding:4px;background:#fff;border:1px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));box-shadow:0 12px 30px rgba(20,30,60,.14);z-index:20}\n.mq.mq.mq-combo.open .mq-drop{display:block}\n.mq.mq.mq-combo .mq-item{padding:10px 12px;border-radius:calc(6px * var(--mq-rs,1));cursor:pointer}\n.mq.mq.mq-combo .mq-item:hover{background:var(--soft)}\n.mq.mq.mq-combo .mq-item.on{color:var(--a);font-weight:600}\n.mq.mq.mq-combo .mq-empty{padding:10px 12px;color:var(--mut)}","tpl":"<div class=\"mq mq-combo\" data-kind=\"select\">\n  <input class=\"mq-q\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" autocomplete=\"off\" placeholder=\"{{lang.search}}\">\n  <div class=\"mq-drop\" role=\"listbox\">\n    {{#options}}<div class=\"mq-item\" role=\"option\" data-value=\"{{value}}\">{{{label}}}</div>{{/options}}\n    <div class=\"mq-empty\" hidden>{{lang.noMatch}}</div>\n  </div>\n</div>"},"grid.table":{"kind":"grid","css":".mq.mq.mq-gtable{overflow-x:auto}\n.mq.mq.mq-gtable table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}\n.mq.mq.mq-gtable thead th{padding:8px 4px;overflow-wrap:anywhere;font-size:12.5px;font-weight:600;color:var(--mut);text-align:center;vertical-align:bottom}\n.mq.mq.mq-gtable tbody th{width:34%;padding:12px 14px;font-weight:500;text-align:left;border-left:3px solid transparent}\n.mq.mq.mq-gtable tbody tr:nth-child(odd){background:#f5f7fb}\n.mq.mq.mq-gtable tbody tr.done th{border-left-color:var(--a)}\n.mq.mq.mq-gtable td{padding:0;text-align:center}\n.mq.mq.mq-gtable .mq-cell{display:grid;place-items:center;min-height:46px}\n.mq.mq.mq-gtable .mq-cell:hover .mq-mark{border-color:var(--a)}\n.mq.mq.mq-gtable .mq-cl{display:none}\n@media(max-width:600px){.mq.mq.mq-gtable table{table-layout:auto}.mq.mq.mq-gtable thead{display:none}.mq.mq.mq-gtable tr,.mq.mq.mq-gtable td,.mq.mq.mq-gtable tbody th{display:block;width:auto}.mq.mq.mq-gtable tbody tr{margin-bottom:10px;padding:4px 0;border:1px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff!important}.mq.mq.mq-gtable tbody th{font-weight:600}.mq.mq.mq-gtable .mq-cell{display:flex;justify-content:flex-start;gap:10px;min-height:40px;padding:8px 14px;text-align:left}.mq.mq.mq-gtable .mq-cl{display:inline}}","tpl":"<div class=\"mq mq-gtable\" data-kind=\"grid\">\n  <table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}</tr></thead>\n    <tbody>\n      {{#rows}}\n      <tr class=\"mq-gr\"><th>{{{rowLabel}}}</th>\n        {{#cols}}<td><label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span class=\"mq-mark\"></span><span class=\"mq-cl\">{{{colLabel}}}</span></label></td>{{/cols}}\n      </tr>\n      {{/rows}}\n    </tbody>\n  </table>\n</div>"},"gridm.table":{"kind":"grid","css":".mq.mq.mq-gtable{overflow-x:auto}\n.mq.mq.mq-gtable table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}\n.mq.mq.mq-gtable thead th{padding:8px 4px;overflow-wrap:anywhere;font-size:12.5px;font-weight:600;color:var(--mut);text-align:center;vertical-align:bottom}\n.mq.mq.mq-gtable tbody th{width:34%;padding:12px 14px;font-weight:500;text-align:left;border-left:3px solid transparent}\n.mq.mq.mq-gtable tbody tr:nth-child(odd){background:#f5f7fb}\n.mq.mq.mq-gtable tbody tr.done th{border-left-color:var(--a)}\n.mq.mq.mq-gtable td{padding:0;text-align:center}\n.mq.mq.mq-gtable .mq-cell{display:grid;place-items:center;min-height:46px}\n.mq.mq.mq-gtable .mq-cell:hover .mq-mark{border-color:var(--a)}\n.mq.mq.mq-gtable .mq-cl{display:none}\n@media(max-width:600px){.mq.mq.mq-gtable table{table-layout:auto}.mq.mq.mq-gtable thead{display:none}.mq.mq.mq-gtable tr,.mq.mq.mq-gtable td,.mq.mq.mq-gtable tbody th{display:block;width:auto}.mq.mq.mq-gtable tbody tr{margin-bottom:10px;padding:4px 0;border:1px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff!important}.mq.mq.mq-gtable tbody th{font-weight:600}.mq.mq.mq-gtable .mq-cell{display:flex;justify-content:flex-start;gap:10px;min-height:40px;padding:8px 14px;text-align:left}.mq.mq.mq-gtable .mq-cl{display:inline}}","tpl":"<div class=\"mq mq-gtable\" data-kind=\"grid\">\n  <table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}</tr></thead>\n    <tbody>\n      {{#rows}}\n      <tr class=\"mq-gr\"><th>{{{rowLabel}}}</th>\n        {{#cols}}<td><label class=\"mq-cell\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span class=\"mq-mark sq\"></span><span class=\"mq-cl\">{{{colLabel}}}</span></label></td>{{/cols}}\n      </tr>\n      {{/rows}}\n    </tbody>\n  </table>\n</div>"},"grid.rowcards":{"kind":"grid","css":".mq.mq.mq-gcards{display:grid;gap:10px}\n.mq.mq.mq-gcards .mq-gr{padding:14px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;transition:border-color .2s}\n.mq.mq.mq-gcards .mq-gr.done{border-left-color:var(--a)}\n.mq.mq.mq-gcards .mq-rl{margin-bottom:10px;font-weight:600}\n.mq.mq.mq-gcards .mq-pl{display:flex;flex-wrap:wrap;gap:6px}\n.mq.mq.mq-gcards .mq-cell{flex:1 1 0;min-width:88px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));font-size:13px;text-align:center;transition:background .15s,border-color .15s,color .15s}\n.mq.mq.mq-gcards .mq-cell:hover{border-color:var(--a)}\n.mq.mq.mq-gcards .mq-cell.on{background:var(--a);border-color:var(--a);color:#fff}","tpl":"<div class=\"mq mq-gcards\" data-kind=\"grid\">\n  {{#rows}}\n  <div class=\"mq-gr\">\n    <div class=\"mq-rl\">{{{rowLabel}}}</div>\n    <div class=\"mq-pl\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span>{{{colLabel}}}</span></label>{{/cols}}</div>\n  </div>\n  {{/rows}}\n</div>"},"gridm.chips":{"kind":"grid","css":".mq.mq.mq-gcards{display:grid;gap:10px}\n.mq.mq.mq-gcards .mq-gr{padding:14px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;transition:border-color .2s}\n.mq.mq.mq-gcards .mq-gr.done{border-left-color:var(--a)}\n.mq.mq.mq-gcards .mq-rl{margin-bottom:10px;font-weight:600}\n.mq.mq.mq-gcards .mq-pl{display:flex;flex-wrap:wrap;gap:6px}\n.mq.mq.mq-gcards .mq-cell{flex:1 1 0;min-width:88px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));font-size:13px;text-align:center;transition:background .15s,border-color .15s,color .15s}\n.mq.mq.mq-gcards .mq-cell:hover{border-color:var(--a)}\n.mq.mq.mq-gcards .mq-cell.on{background:var(--a);border-color:var(--a);color:#fff}","tpl":"<div class=\"mq mq-gcards\" data-kind=\"grid\">\n  {{#rows}}\n  <div class=\"mq-gr\">\n    <div class=\"mq-rl\">{{{rowLabel}}}</div>\n    <div class=\"mq-pl\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span>{{{colLabel}}}</span></label>{{/cols}}</div>\n  </div>\n  {{/rows}}\n</div>"},"grid.carousel":{"kind":"grid","css":".mq.mq.mq-gcar{max-width:560px}\n.mq.mq.mq-gcar .mq-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--mut);font-size:13px;font-weight:600}\n.mq.mq.mq-gcar .mq-nav{width:40px;height:40px;border:1.5px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}\n.mq.mq.mq-gcar .mq-nav:hover{border-color:var(--a);color:var(--a)}\n.mq.mq.mq-gcar .mq-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:calc(14px * var(--mq-rs,1))}\n.mq.mq.mq-gcar .mq-track::-webkit-scrollbar{display:none}\n.mq.mq.mq-gcar .mq-gr{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:22px;background:var(--soft);border-radius:calc(14px * var(--mq-rs,1))}\n.mq.mq.mq-gcar .mq-rl{margin-bottom:14px;font-size:18px;font-weight:600}\n.mq.mq.mq-gcar .mq-pl{display:grid;gap:8px}\n.mq.mq.mq-gcar .mq-cell{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1.5px solid transparent;border-radius:calc(9px * var(--mq-rs,1));background:#fff}\n.mq.mq.mq-gcar .mq-cell:hover,.mq.mq.mq-gcar .mq-cell.on{border-color:var(--a)}\n.mq.mq.mq-gcar .mq-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}\n.mq.mq.mq-gcar .mq-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}\n.mq.mq.mq-gcar .mq-dots i.done{background:var(--a)}\n.mq.mq.mq-gcar .mq-dots i.cur{transform:scale(1.5)}","tpl":"<div class=\"mq mq-gcar\" data-kind=\"grid\" data-advance>\n  <div class=\"mq-top\">\n    <button type=\"button\" class=\"mq-nav\" data-nav=\"-1\" aria-label=\"{{lang.prev}}\">&lsaquo;</button>\n    <span data-progress></span>\n    <button type=\"button\" class=\"mq-nav\" data-nav=\"1\" aria-label=\"{{lang.next}}\">&rsaquo;</button>\n  </div>\n  <div class=\"mq-track\">\n    {{#rows}}\n    <div class=\"mq-gr\">\n      <div class=\"mq-rl\">{{{rowLabel}}}</div>\n      <div class=\"mq-pl\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span class=\"mq-mark\"></span><span>{{{colLabel}}}</span></label>{{/cols}}</div>\n    </div>\n    {{/rows}}\n  </div>\n  <div class=\"mq-dots\">{{#rows}}<i></i>{{/rows}}</div>\n</div>"},"grid.accordion":{"kind":"grid","css":".mq.mq.mq-acc{display:grid;gap:8px;max-width:620px}\n.mq.mq.mq-acc .mq-gr{border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;overflow:hidden;transition:border-color .2s}\n.mq.mq.mq-acc .mq-gr.open{border-color:var(--a)}\n.mq.mq.mq-acc .mq-hd{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:12px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}\n.mq.mq.mq-acc .mq-rl{flex:1;font-weight:600}\n.mq.mq.mq-acc .mq-ans{font-size:13px;color:var(--a);font-weight:600}\n.mq.mq.mq-acc .mq-hd::after{content:\"\";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}\n.mq.mq.mq-acc .open .mq-hd::after{transform:rotate(-135deg)}\n.mq.mq.mq-acc .mq-gr.done:not(.open) .mq-hd{background:var(--soft)}\n.mq.mq.mq-acc .mq-pl{display:none;gap:6px;padding:0 14px 14px}\n.mq.mq.mq-acc .open .mq-pl{display:grid}\n.mq.mq.mq-acc .mq-cell{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:calc(8px * var(--mq-rs,1))}\n.mq.mq.mq-acc .mq-cell:hover{background:var(--soft)}\n.mq.mq.mq-acc .mq-cell.on{background:var(--soft);font-weight:600}","tpl":"<div class=\"mq mq-acc\" data-kind=\"grid\" data-acc>\n  {{#rows}}\n  <div class=\"mq-gr\">\n    <button type=\"button\" class=\"mq-hd\"><span class=\"mq-rl\">{{{rowLabel}}}</span><span class=\"mq-ans\"></span></button>\n    <div class=\"mq-pl\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span class=\"mq-mark\"></span><span>{{{colLabel}}}</span></label>{{/cols}}</div>\n  </div>\n  {{/rows}}\n</div>"},"grid.bipolar":{"kind":"grid","css":".mq.mq.mq-bip{overflow-x:auto}\n.mq.mq.mq-bip table{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}\n.mq.mq.mq-bip th{padding:8px 12px;font-weight:500;width:22%}\n.mq.mq.mq-bip th.l{text-align:right}.mq.mq.mq-bip th.r{text-align:left}\n.mq.mq.mq-bip tbody tr{background:#f5f7fb}\n.mq.mq.mq-bip tbody th.l{border-radius:calc(9px * var(--mq-rs,1)) 0 0 9px}.mq.mq.mq-bip tbody th.r{border-radius:0 9px 9px 0}\n.mq.mq.mq-bip thead th{padding:0 0 2px;font-size:12px;font-weight:600;color:var(--mut);text-align:center}\n.mq.mq.mq-bip thead th:first-child,.mq.mq.mq-bip thead th:last-child{width:22%}\n.mq.mq.mq-bip td{padding:0;text-align:center}\n.mq.mq.mq-bip .mq-cell{display:grid;place-items:center;min-height:46px}\n.mq.mq.mq-bip .mq-cell:hover .mq-mark{border-color:var(--a)}\n.mq.mq.mq-bip tr.done th{color:var(--a)}\n@media(max-width:600px){.mq.mq.mq-bip table,.mq.mq.mq-bip tbody{display:block}.mq.mq.mq-bip td{min-width:24px;flex:1 1 0!important}.mq.mq.mq-bip .mq-cell{min-height:40px}.mq.mq.mq-bip thead{display:none}.mq.mq.mq-bip tbody tr{display:flex;flex-wrap:wrap;margin-bottom:8px;border-radius:calc(9px * var(--mq-rs,1))}.mq.mq.mq-bip th{flex:0 0 50%;width:50%;border-radius:0!important;font-size:13px}.mq.mq.mq-bip tbody tr::after{content:\"\";flex-basis:100%;order:1}.mq.mq.mq-bip th.l{order:0;text-align:left}.mq.mq.mq-bip th.r{order:1;text-align:right}.mq.mq.mq-bip td{order:2;flex:1}}","tpl":"<div class=\"mq mq-bip\" data-kind=\"grid\">\n  <table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}<th></th></tr></thead>\n    <tbody>\n      {{#rows}}\n      <tr class=\"mq-gr\"><th class=\"l\">{{{rowLabel}}}</th>\n        {{#cols}}<td><label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span class=\"mq-mark\"></span></label></td>{{/cols}}\n        <th class=\"r\">{{{rowRight}}}</th>\n      </tr>\n      {{/rows}}\n    </tbody>\n  </table>\n</div>"},"grid.dropdowns":{"kind":"grid","css":".mq.mq.mq-gsel{display:grid;gap:0;max-width:640px}\n.mq.mq.mq-gsel .mq-gr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-gsel .mq-gr>span{flex:1 1 200px;font-weight:500}\n.mq.mq.mq-gsel .mq-s{position:relative;flex:0 1 260px}\n.mq.mq.mq-gsel select{-webkit-appearance:none;appearance:none;width:100%;font:inherit;font-size:16px;padding:10px 38px 10px 12px;border:1.5px solid var(--line);border-radius:calc(9px * var(--mq-rs,1));background:#fff;color:var(--ink);cursor:pointer}\n.mq.mq.mq-gsel select:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-gsel select.on{border-color:var(--a);background:var(--soft)}\n.mq.mq.mq-gsel .mq-s::after{content:\"\";position:absolute;right:15px;top:50%;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}","tpl":"<div class=\"mq mq-gsel\" data-kind=\"grid\">\n  {{#rows}}\n  <div class=\"mq-gr\"><span>{{{rowLabel}}}</span>\n    <div class=\"mq-s\"><select class=\"mq-gs\" data-row=\"{{rowId}}\" aria-label=\"{{rowPlain}}\">\n      <option value=\"\">{{lang.select}}</option>\n      {{#cols}}<option value=\"{{colValue}}\">{{colPlain}}</option>{{/cols}}\n    </select></div>\n  </div>\n  {{/rows}}\n</div>"},"grid.cardsort":{"kind":"grid","css":".mq.mq.mq-sort{max-width:640px}\n.mq.mq.mq-sort .mq-deck{min-height:150px;padding:20px;border-radius:calc(14px * var(--mq-rs,1));background:var(--soft)}\n.mq.mq.mq-sort .mq-gr{display:none}\n.mq.mq.mq-sort .mq-gr.cur{display:block;animation:mqin .25s ease}\n@keyframes mqin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.mq.mq.mq-sort .mq-rl{margin-bottom:14px;font-size:19px;font-weight:600;text-align:center}\n.mq.mq.mq-sort .mq-pl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}\n.mq.mq.mq-sort .mq-cell{flex:1 1 0;min-width:110px;padding:12px 10px;border:1.5px solid var(--a);border-radius:calc(10px * var(--mq-rs,1));background:#fff;color:var(--a);font-weight:600;text-align:center;transition:background .15s,color .15s}\n.mq.mq.mq-sort .mq-cell:hover{background:var(--a);color:#fff}\n.mq.mq.mq-sort .mq-fin{display:none;padding:40px 0;font-size:17px;font-weight:600;text-align:center;color:var(--a)}\n.mq.mq.mq-sort.all .mq-fin{display:block}\n.mq.mq.mq-sort .mq-bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}\n.mq.mq.mq-sort .mq-bk{padding:10px;border:1.5px dashed var(--line);border-radius:calc(10px * var(--mq-rs,1));min-height:80px}\n.mq.mq.mq-sort .mq-bh{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px;font-weight:600}\n.mq.mq.mq-sort .mq-bh b{min-width:22px;height:22px;padding:0 6px;border-radius:calc(11px * var(--mq-rs,1));background:var(--a);color:#fff;font-size:12px;display:grid;place-items:center}\n.mq.mq.mq-sort .mq-chips{display:flex;flex-wrap:wrap;gap:4px}\n.mq.mq.mq-sort .mq-chip{padding:5px 9px;border:0;border-radius:calc(6px * var(--mq-rs,1));background:var(--soft);font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}\n.mq.mq.mq-sort .mq-chip:hover{text-decoration:line-through}","tpl":"<div class=\"mq mq-sort\" data-kind=\"grid\" data-sort>\n  <div class=\"mq-deck\">\n    {{#rows}}\n    <div class=\"mq-gr\">\n      <div class=\"mq-rl\">{{{rowLabel}}}</div>\n      <div class=\"mq-pl\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span>{{{colLabel}}}</span></label>{{/cols}}</div>\n    </div>\n    {{/rows}}\n    <div class=\"mq-fin\">{{lang.done}}</div>\n  </div>\n  <div class=\"mq-bks\">\n    {{#cols}}<div class=\"mq-bk\" data-col=\"{{colValue}}\"><div class=\"mq-bh\"><span>{{{colLabel}}}</span><b data-n>0</b></div><div class=\"mq-chips\"></div></div>{{/cols}}\n  </div>\n</div>"},"maxdiff.table":{"kind":"maxdiff","css":".mq.mq.mq-md{max-width:560px}\n.mq.mq.mq-md table{width:100%;border-collapse:separate;border-spacing:0 6px}\n.mq.mq.mq-md table{table-layout:fixed}\n.mq.mq.mq-md thead th{padding:0 6px 2px;font-size:12.5px;font-weight:700;color:var(--mut);width:64px}\n.mq.mq.mq-md thead th:nth-child(2){width:auto}\n.mq.mq.mq-md tbody th{padding:12px 10px;font-weight:500;text-align:center;background:#f5f7fb;transition:background .15s}\n.mq.mq.mq-md td{padding:0 6px;text-align:center}\n.mq.mq.mq-md .mq-cell{display:inline-grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:#fff;transition:background .15s,border-color .15s}\n.mq.mq.mq-md .mq-cell svg{width:20px;height:20px;fill:none;stroke:#b8bfcc;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}\n.mq.mq.mq-md .mq-cell.b:hover{border-color:var(--ok)}.mq.mq.mq-md .mq-cell.w:hover{border-color:var(--bad)}\n.mq.mq.mq-md .mq-cell.b.on{background:var(--ok);border-color:var(--ok)}\n.mq.mq.mq-md .mq-cell.w.on{background:var(--bad);border-color:var(--bad)}\n.mq.mq.mq-md .mq-cell.on svg{stroke:#fff}\n.mq.mq.mq-md tr.best th{background:#e3f4ea}.mq.mq.mq-md tr.worst th{background:#fbe6e6}","tpl":"<div class=\"mq mq-md\" data-kind=\"maxdiff\">\n  <table>\n    <thead><tr><th>{{bestLabel}}</th><th></th><th>{{worstLabel}}</th></tr></thead>\n    <tbody>\n      {{#rows}}\n      <tr class=\"mq-gr\" data-row=\"{{rowId}}\">\n        <td><label class=\"mq-cell b\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_best\" value=\"{{rowId}}\" data-side=\"best\" aria-label=\"{{bestLabel}}: {{rowPlain}}\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></label></td>\n        <th>{{{rowLabel}}}</th>\n        <td><label class=\"mq-cell w\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_worst\" value=\"{{rowId}}\" data-side=\"worst\" aria-label=\"{{worstLabel}}: {{rowPlain}}\"><svg viewBox=\"0 0 24 24\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg></label></td>\n      </tr>\n      {{/rows}}\n    </tbody>\n  </table>\n</div>"},"rating.nps":{"kind":"single","css":".mq.mq.mq-nps{max-width:640px}\n.mq.mq.mq-nps .mq-sc{display:flex;gap:4px}\n.mq.mq.mq-nps .mq-opt{flex:1 1 0;display:grid;place-items:center;height:46px;border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));background:#fff;font-weight:600;transition:background .12s,border-color .12s,color .12s,transform .12s}\n.mq.mq.mq-nps .mq-opt:hover{border-color:var(--a);color:var(--a)}\n.mq.mq.mq-nps .mq-opt.on{background:var(--a);border-color:var(--a);color:#fff;transform:translateY(-2px)}\n.mq.mq.mq-nps .mq-ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:12.5px;color:var(--mut)}\n@media(max-width:480px){.mq.mq.mq-nps .mq-sc{flex-wrap:wrap}.mq.mq.mq-nps .mq-opt{flex:1 0 14%}}","tpl":"<div class=\"mq mq-nps\" data-kind=\"single\">\n  <div class=\"mq-sc\">\n    {{#options}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span>{{{label}}}</span></label>{{/options}}\n  </div>\n  <div class=\"mq-ends\"><span>{{lowLabel}}</span><span>{{highLabel}}</span></div>\n</div>"},"rating.stars":{"kind":"single","css":".mq.mq.mq-stars .mq-sc{display:inline-flex;gap:4px}\n.mq.mq.mq-stars .mq-opt svg{display:block;width:40px;height:40px;fill:#e2e6ee;transition:fill .12s,transform .12s}\n.mq.mq.mq-stars .mq-opt.fill svg,.mq.mq.mq-stars .mq-sc:hover .mq-opt svg{fill:var(--a)}\n.mq.mq.mq-stars .mq-sc .mq-opt:hover~.mq-opt svg{fill:#e2e6ee}\n.mq.mq.mq-stars .mq-opt:hover svg{transform:scale(1.12)}\n.mq.mq.mq-stars .mq-cap{min-height:22px;margin-top:6px;font-weight:600;color:var(--a)}","tpl":"<div class=\"mq mq-stars\" data-kind=\"single\">\n  <div class=\"mq-sc\">\n    {{#options}}<label class=\"mq-opt\" title=\"{{plain}}\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg></label>{{/options}}\n  </div>\n  <div class=\"mq-cap\" data-cap></div>\n</div>"},"rating.faces":{"kind":"single","css":".mq.mq.mq-faces .mq-sc{display:flex;flex-wrap:wrap;gap:8px}\n.mq.mq.mq-faces .mq-opt{flex:1 1 0;min-width:78px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:calc(12px * var(--mq-rs,1));text-align:center;transition:background .15s}\n.mq.mq.mq-faces .mq-opt:hover{background:var(--soft)}\n.mq.mq.mq-faces svg{width:48px;height:48px;fill:#fff;stroke:#b8bfcc;stroke-width:1.4;stroke-linecap:round;transition:transform .15s,stroke .15s,fill .15s}\n.mq.mq.mq-faces svg .e{fill:#b8bfcc;stroke:none}\n.mq.mq.mq-faces small{font-size:12px;color:var(--mut);line-height:1.2}\n.mq.mq.mq-faces .mq-opt.on svg{fill:var(--soft);stroke:var(--a);transform:scale(1.15)}\n.mq.mq.mq-faces .mq-opt.on svg .e{fill:var(--a)}\n.mq.mq.mq-faces .mq-opt.on small{color:var(--a);font-weight:600}","tpl":"<div class=\"mq mq-faces\" data-kind=\"single\">\n  <div class=\"mq-sc\">\n    {{#options}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10.3\"/><circle class=\"e\" cx=\"8.6\" cy=\"9.6\" r=\"1.3\"/><circle class=\"e\" cx=\"15.4\" cy=\"9.6\" r=\"1.3\"/><path d=\"{{mouth}}\" fill=\"none\"/></svg><small>{{{label}}}</small></label>{{/options}}\n  </div>\n</div>"},"rating.thumbs":{"kind":"single","css":".mq.mq.mq-thumbs .mq-sc{display:inline-flex;gap:12px}\n.mq.mq.mq-thumbs .mq-opt{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;padding:14px 18px;border:1.5px solid var(--line);border-radius:calc(14px * var(--mq-rs,1));background:#fff;font-weight:600;transition:background .15s,border-color .15s,color .15s,transform .15s}\n.mq.mq.mq-thumbs svg{width:34px;height:34px;fill:#b8bfcc;transition:fill .15s}\n.mq.mq.mq-thumbs .mq-opt:nth-child(2) svg{transform:rotate(180deg)}\n.mq.mq.mq-thumbs .mq-opt:hover{border-color:var(--a)}\n.mq.mq.mq-thumbs .mq-opt.on{background:var(--a);border-color:var(--a);color:#fff;transform:translateY(-2px)}\n.mq.mq.mq-thumbs .mq-opt.on svg{fill:#fff}","tpl":"<div class=\"mq mq-thumbs\" data-kind=\"single\">\n  <div class=\"mq-sc\">\n    {{#options}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 10v11H3V10h4zm2 11h8.3a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 18.7 10H14l.7-4.2a1.8 1.8 0 0 0-3.3-1.2L9 9.5V21z\"/></svg><span>{{{label}}}</span></label>{{/options}}\n  </div>\n</div>"},"rating.segmented":{"kind":"single","css":".mq.mq.mq-seg .mq-sc{display:flex;border:1.5px solid var(--line);border-radius:calc(12px * var(--mq-rs,1));overflow:hidden;background:#fff}\n.mq.mq.mq-seg .mq-opt{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-left:1px solid var(--line);text-align:center;transition:background .15s,color .15s}\n.mq.mq.mq-seg .mq-opt:first-child{border-left:0}\n.mq.mq.mq-seg b{font-size:18px}\n.mq.mq.mq-seg small{font-size:11.5px;line-height:1.2;color:var(--mut)}\n.mq.mq.mq-seg .mq-opt:hover{background:var(--soft)}\n.mq.mq.mq-seg .mq-opt.on{background:var(--a);color:#fff}\n.mq.mq.mq-seg .on small{color:#fff}\n@media(max-width:520px){.mq.mq.mq-seg .mq-sc{flex-direction:column}.mq.mq.mq-seg .mq-opt{flex-direction:row;gap:12px;padding:10px 14px;border-left:0;border-top:1px solid var(--line);text-align:left}.mq.mq.mq-seg .mq-opt:first-child{border-top:0}}","tpl":"<div class=\"mq mq-seg\" data-kind=\"single\">\n  <div class=\"mq-sc\">\n    {{#options}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><b>{{num}}</b><small>{{{label}}}</small></label>{{/options}}\n  </div>\n</div>"},"rating.slider":{"kind":"single","css":".mq.mq.mq-rsl{max-width:560px;padding-top:4px}\n.mq.mq.mq-rsl .mq-hide{display:none}\n.mq.mq.mq-rsl .mq-cap{min-height:26px;margin-bottom:6px;font-weight:600;text-align:center;color:var(--a)}\n.mq.mq.mq-rsl .mq-ticks{position:relative;height:2.8em;margin:4px 12px 0;font-size:12px;line-height:1.2;color:var(--mut)}\n.mq.mq.mq-rsl .mq-ticks span{position:absolute;top:0;max-width:22%;transform:translateX(-50%);text-align:center}\n.mq.mq.mq-rsl .mq-ticks span:first-child{transform:translateX(-12px);text-align:left}.mq.mq.mq-rsl .mq-ticks span:last-child{transform:translateX(calc(-100% + 12px));text-align:right}","tpl":"<div class=\"mq mq-rsl\" data-kind=\"single\">\n  <div class=\"mq-hide\">{{#options}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"></label>{{/options}}</div>\n  <div class=\"mq-cap\" data-cap></div>\n  <input class=\"mq-rng\" type=\"range\" min=\"0\" max=\"{{last}}\" step=\"1\" value=\"{{mid}}\" aria-label=\"{{lang.slide}}\">\n  <div class=\"mq-ticks\">{{#options}}<span style=\"left:{{pct}}%\">{{{label}}}</span>{{/options}}</div>\n</div>"},"text.area":{"kind":"text","css":".mq.mq.mq-text{max-width:620px}\n.mq.mq.mq-text textarea{display:block;width:100%;min-height:130px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;resize:vertical}\n.mq.mq.mq-text textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-text .mq-meta{margin-top:6px;font-size:12.5px;color:var(--mut);text-align:right}","tpl":"<div class=\"mq mq-text\" data-kind=\"text\">\n  <textarea name=\"{{qid}}\" rows=\"5\" maxlength=\"{{maxlen}}\" placeholder=\"{{lang.type}}\"></textarea>\n  <div class=\"mq-meta\"><span data-count>{{maxlen}}</span> {{lang.chars}}</div>\n</div>"},"text.line":{"kind":"text","css":".mq.mq.mq-line{position:relative;max-width:480px}\n.mq.mq.mq-line input{width:100%;padding:10px 2px;font:inherit;font-size:20px;color:var(--ink);border:0;border-bottom:2px solid var(--line);background:transparent;outline:none}\n.mq.mq.mq-line .mq-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .25s}\n.mq.mq.mq-line input:focus~.mq-bar{transform:scaleX(1)}","tpl":"<div class=\"mq mq-line\" data-kind=\"text\">\n  <input type=\"text\" name=\"{{qid}}\" maxlength=\"{{maxlen}}\" placeholder=\"{{lang.type}}\" aria-label=\"{{lang.type}}\"><span class=\"mq-bar\"></span>\n</div>"},"text.multi":{"kind":"fields","css":".mq.mq.mq-flds{display:grid;gap:8px;max-width:520px}\n.mq.mq.mq-flds .mq-mx input[type=text]{max-width:none;text-align:left}\n.mq.mq.mq-flds > .mq-r{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 6px;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;transition:border-color .15s}\n.mq.mq.mq-flds > .mq-r:focus-within{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-flds .mq-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--a);font-size:13px;font-weight:700}\n.mq.mq.mq-flds > .on .mq-n{background:var(--a);color:#fff}\n.mq.mq.mq-flds > .mq-r input{flex:1;min-width:0;padding:9px 6px;border:0;font:inherit;font-size:16px;color:var(--ink);background:transparent;outline:none}","tpl":"<div class=\"mq mq-flds{{#matrix}} mq-wide{{/matrix}}\" data-kind=\"fields\">\n  {{#matrix}}\n  <div class=\"mq-mx\"><table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}</tr></thead>\n    <tbody>\n      {{#rows}}<tr><th>{{{rowLabel}}}</th>{{#cells}}<td class=\"mq-r\"><span class=\"mq-cl\">{{{colLabel}}}</span><input class=\"mq-fld\" type=\"text\" data-row=\"{{key}}\" maxlength=\"{{maxlen}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"></td>{{/cells}}</tr>{{/rows}}\n    </tbody>\n  </table></div>\n  {{/matrix}}\n  {{^matrix}}\n  {{#rows}}\n  <label class=\"mq-r\"><span class=\"mq-n\">{{num}}</span><input class=\"mq-fld\" type=\"text\" data-row=\"{{rowId}}\" maxlength=\"{{maxlen}}\" placeholder=\"{{rowPlain}}\" aria-label=\"{{rowPlain}}\"></label>\n  {{/rows}}\n  {{/matrix}}\n</div>"},"number.autosum":{"kind":"number","css":".mq.mq.mq-sum{max-width:460px}\n.mq.mq.mq-sum > .mq-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-sum .mq-num{width:90px;padding:9px 10px;font:inherit;font-size:16px;text-align:right;color:var(--ink);border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));background:#fff}\n.mq.mq.mq-sum .mq-num:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}","tpl":"<div class=\"mq mq-sum{{#matrix}} mq-wide{{/matrix}}\" data-kind=\"number\" data-target=\"{{target}}\">\n  {{#matrix}}\n  <div class=\"mq-mx\"><table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}</tr></thead>\n    <tbody>\n      {{#rows}}<tr><th>{{{rowLabel}}}</th>{{#cells}}<td class=\"mq-r\"><span class=\"mq-cl\">{{{colLabel}}}</span><input class=\"mq-num\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" data-row=\"{{key}}\" data-col=\"{{colValue}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"></td>{{/cells}}</tr>{{/rows}}\n    </tbody><tfoot><tr><th>{{lang.total}}</th>{{#cols}}<td><span class=\"mq-cl\">{{{colLabel}}}</span><div class=\"mq-sumbox\" data-col=\"{{colValue}}\"><b><span data-total>0</span>{{#target}} / {{target}}{{/target}}</b><div class=\"mq-trk\"><i data-bar></i></div></div></td>{{/cols}}</tr></tfoot>\n  </table></div>\n  {{/matrix}}\n  {{^matrix}}\n  {{#rows}}\n  <label class=\"mq-r\"><span>{{{rowLabel}}}</span><input class=\"mq-num\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" data-row=\"{{rowId}}\" aria-label=\"{{rowPlain}}\"></label>\n  {{/rows}}\n  <div class=\"mq-sumbox\"><div class=\"mq-tot\"><span>{{lang.total}}</span><b><span data-total>0</span>{{#target}} / {{target}}{{/target}}</b></div>\n  <div class=\"mq-trk\"><i data-bar></i></div></div>\n  {{/matrix}}\n</div>"},"number.steppers":{"kind":"number","css":".mq.mq.mq-step{max-width:520px}\n.mq.mq.mq-step > .mq-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-step .mq-ctl{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));overflow:hidden;background:#fff}\n.mq.mq.mq-step .mq-ctl button{width:40px;height:40px;border:0;background:var(--soft);color:var(--a);font-size:20px;cursor:pointer}\n.mq.mq.mq-step .mq-ctl button:hover{background:var(--a);color:#fff}\n.mq.mq.mq-step .mq-mx .mq-ctl{display:inline-flex}.mq.mq.mq-step .mq-mx .mq-ctl button{width:32px;height:36px}.mq.mq.mq-step .mq-mx .mq-ctl .mq-num{width:44px;max-width:44px;border:0;border-radius:0;padding:0}\n.mq.mq.mq-step .mq-num{width:56px;border:0;font:inherit;font-size:16px;font-weight:600;text-align:center;color:var(--ink);background:#fff;outline:none}","tpl":"<div class=\"mq mq-step{{#matrix}} mq-wide{{/matrix}}\" data-kind=\"number\" data-target=\"{{target}}\">\n  {{#matrix}}\n  <div class=\"mq-mx\"><table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}</tr></thead>\n    <tbody>\n      {{#rows}}<tr><th>{{{rowLabel}}}</th>{{#cells}}<td class=\"mq-r\"><span class=\"mq-cl\">{{{colLabel}}}</span><div class=\"mq-ctl\"><button type=\"button\" data-step=\"-{{step}}\" aria-label=\"-{{step}}\">&minus;</button><input class=\"mq-num\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" data-row=\"{{key}}\" data-col=\"{{colValue}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><button type=\"button\" data-step=\"{{step}}\" aria-label=\"+{{step}}\">+</button></div></td>{{/cells}}</tr>{{/rows}}\n    </tbody><tfoot><tr><th>{{lang.total}}</th>{{#cols}}<td><span class=\"mq-cl\">{{{colLabel}}}</span><div class=\"mq-sumbox\" data-col=\"{{colValue}}\"><b><span data-total>0</span>{{#target}} / {{target}}{{/target}}</b><div class=\"mq-trk\"><i data-bar></i></div></div></td>{{/cols}}</tr></tfoot>\n  </table></div>\n  {{/matrix}}\n  {{^matrix}}\n  {{#rows}}\n  <div class=\"mq-r\"><span>{{{rowLabel}}}</span>\n    <div class=\"mq-ctl\"><button type=\"button\" data-step=\"-{{step}}\" aria-label=\"-{{step}}\">&minus;</button><input class=\"mq-num\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" data-row=\"{{rowId}}\" aria-label=\"{{rowPlain}}\"><button type=\"button\" data-step=\"{{step}}\" aria-label=\"+{{step}}\">+</button></div>\n  </div>\n  {{/rows}}\n  <div class=\"mq-sumbox\"><div class=\"mq-tot\"><span>{{lang.total}}</span><b><span data-total>0</span>{{#target}} / {{target}}{{/target}}</b></div>\n  <div class=\"mq-trk\"><i data-bar></i></div></div>\n  {{/matrix}}\n</div>"},"number.sliders":{"kind":"number","css":".mq.mq.mq-sld{max-width:560px}\n.mq.mq.mq-sld > .mq-r{padding:10px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-sld .mq-rh{display:flex;justify-content:space-between;gap:12px;font-weight:500}\n.mq.mq.mq-sld .mq-rh b{min-width:48px;padding:2px 8px;border-radius:calc(6px * var(--mq-rs,1));background:var(--soft);color:var(--a);text-align:center}\n.mq.mq.mq-sld .mq-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}\n.mq.mq.mq-sld .mq-sv{display:flex;align-items:center;gap:8px;width:100%}\n.mq.mq.mq-sld .mq-sv b{flex:none;min-width:44px;padding:2px 6px;border-radius:calc(6px * var(--mq-rs,1));background:var(--soft);color:var(--a);font-size:13px;text-align:center}\n@media(max-width:600px){.mq.mq.mq-sld .mq-mx td{flex-wrap:wrap}}","tpl":"<div class=\"mq mq-sld{{#matrix}} mq-wide{{/matrix}}\" data-kind=\"number\" data-target=\"{{target}}\">\n  {{#matrix}}\n  <div class=\"mq-mx\"><table>\n    <thead><tr><th></th>{{#cols}}<th>{{{colLabel}}}</th>{{/cols}}</tr></thead>\n    <tbody>\n      {{#rows}}<tr><th>{{{rowLabel}}}</th>{{#cells}}<td class=\"mq-r\"><span class=\"mq-cl\">{{{colLabel}}}</span><div class=\"mq-sv\"><input class=\"mq-num mq-rng\" type=\"range\" min=\"{{lo}}\" max=\"{{hi}}\" step=\"{{step}}\" value=\"{{lo}}\" data-row=\"{{key}}\" data-col=\"{{colValue}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><b data-v></b></div></td>{{/cells}}</tr>{{/rows}}\n    </tbody>{{#target}}<tfoot><tr><th>{{lang.total}}</th>{{#cols}}<td><span class=\"mq-cl\">{{{colLabel}}}</span><div class=\"mq-sumbox\" data-col=\"{{colValue}}\"><b><span data-total>0</span>{{#target}} / {{target}}{{/target}}</b><div class=\"mq-trk\"><i data-bar></i></div></div></td>{{/cols}}</tr></tfoot>{{/target}}\n  </table></div>\n  {{/matrix}}\n  {{^matrix}}\n  {{#rows}}\n  <div class=\"mq-r\">\n    <div class=\"mq-rh\"><span>{{{rowLabel}}}</span><b data-v></b></div>\n    <input class=\"mq-num mq-rng\" type=\"range\" min=\"{{lo}}\" max=\"{{hi}}\" step=\"{{step}}\" value=\"{{lo}}\" data-row=\"{{rowId}}\" aria-label=\"{{rowPlain}}\">\n    <div class=\"mq-ends\"><span>{{lo}}{{unit}}</span><span>{{hi}}{{unit}}</span></div>\n  </div>\n  {{/rows}}\n  {{#target}}<div class=\"mq-sumbox\"><div class=\"mq-tot\"><span>{{lang.total}}</span><b><span data-total>0</span>{{#target}} / {{target}}{{/target}}</b></div>\n  <div class=\"mq-trk\"><i data-bar></i></div></div>{{/target}}\n  {{/matrix}}\n</div>"},"rank.tap":{"kind":"rank","css":".mq.mq.mq-rank{max-width:560px}\n.mq.mq.mq-rank .mq-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px;color:var(--mut)}\n.mq.mq.mq-rank .mq-hint button{border:0;background:none;color:var(--a);font:inherit;font-weight:600;cursor:pointer;padding:6px}\n.mq.mq.mq-rank .mq-items{display:grid;grid-template-columns:repeat(var(--mq-cols,1),minmax(0,1fr));gap:8px}\n.mq.mq.mq-rank .mq-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}\n.mq.mq.mq-rank .mq-item:hover{border-color:var(--a)}\n.mq.mq.mq-rank .mq-item b{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1.5px dashed var(--line);border-radius:50%;font-size:14px}\n.mq.mq.mq-rank .mq-item.on{border-color:var(--a);background:var(--soft)}\n.mq.mq.mq-rank .mq-item.on b{border:0;background:var(--a);color:#fff;animation:mqpop .25s ease}\n.mq.mq.mq-rank .mq-item.off{opacity:.5}\n.mq.mq.mq-rank .mq-rcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}\n.mq.mq.mq-rank .mq-rch{margin-bottom:8px;font-weight:700;color:var(--a)}\n@keyframes mqpop{from{transform:scale(.4)}to{transform:scale(1)}}\n@media(max-width:600px){.mq.mq.mq-rank .mq-items{grid-template-columns:minmax(0,1fr)}}","tpl":"<div class=\"mq mq-rank{{#matrix}} mq-wide{{/matrix}}\" data-kind=\"rank\" data-max=\"{{max}}\">\n  <div class=\"mq-hint\"><span>{{lang.rankHint}}</span><button type=\"button\" data-clear>{{lang.clear}}</button></div>\n  {{#matrix}}<div class=\"mq-rcols\">{{#cols}}<div class=\"mq-rcol\"><div class=\"mq-rch\">{{{colLabel}}}</div><div class=\"mq-items\">\n    {{#rows}}<button type=\"button\" class=\"mq-item\" data-id=\"{{rowId}}.{{colValue}}\"><b data-rank></b><span>{{{rowLabel}}}</span></button>{{/rows}}\n  </div></div>{{/cols}}</div>{{/matrix}}\n  {{^matrix}}<div class=\"mq-items\">\n    {{#rows}}<button type=\"button\" class=\"mq-item\" data-id=\"{{rowId}}\"><b data-rank></b><span>{{{rowLabel}}}</span></button>{{/rows}}\n  </div>{{/matrix}}\n</div>"},"rank.drag":{"kind":"rank","css":".mq.mq.mq-drag{max-width:560px}\n.mq.mq.mq-drag .mq-hint{margin-bottom:10px;font-size:13px;color:var(--mut)}\n.mq.mq.mq-drag .mq-items{display:grid;gap:8px}\n.mq.mq.mq-drag .mq-item{position:relative;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 6px;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));background:#fff;transition:box-shadow .15s,border-color .15s}\n.mq.mq.mq-drag .mq-item.drag{z-index:2;border-color:var(--a);box-shadow:0 10px 24px rgba(20,30,60,.18);transition:none}\n.mq.mq.mq-drag .mq-grip{flex:none;width:28px;height:36px;display:grid;place-items:center;cursor:grab;touch-action:none;color:#9aa2b3}\n.mq.mq.mq-drag .mq-grip svg{width:12px;height:20px;fill:currentColor}\n.mq.mq.mq-drag .mq-item b{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--a);font-size:13px}\n.mq.mq.mq-drag.set .mq-item b{background:var(--a);color:#fff}\n.mq.mq.mq-drag .mq-lb{flex:1}\n.mq.mq.mq-drag .mq-mv{display:flex;gap:4px}\n.mq.mq.mq-drag .mq-mv button{width:34px;height:34px;border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));background:#fff;color:var(--mut);cursor:pointer;font-size:14px}\n.mq.mq.mq-drag .mq-mv button:hover{border-color:var(--a);color:var(--a)}\n.mq.mq.mq-drag .mq-rcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}\n.mq.mq.mq-drag .mq-rch{margin-bottom:8px;font-weight:700;color:var(--a)}\n.mq.mq.mq-drag .mq-item:first-child [data-move=\"-1\"],.mq.mq.mq-drag .mq-item:last-child [data-move=\"1\"]{visibility:hidden}","tpl":"<div class=\"mq mq-drag{{#matrix}} mq-wide{{/matrix}}\" data-kind=\"rank\" data-drag>\n  <div class=\"mq-hint\">{{lang.dragHint}}</div>\n  {{#matrix}}<div class=\"mq-rcols\">{{#cols}}<div class=\"mq-rcol\"><div class=\"mq-rch\">{{{colLabel}}}</div><div class=\"mq-items\">\n    {{#rows}}<div class=\"mq-item\" data-id=\"{{rowId}}.{{colValue}}\">\n      <span class=\"mq-grip\" aria-hidden=\"true\"><svg viewBox=\"0 0 12 20\"><circle cx=\"3\" cy=\"4\" r=\"1.6\"/><circle cx=\"9\" cy=\"4\" r=\"1.6\"/><circle cx=\"3\" cy=\"10\" r=\"1.6\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><circle cx=\"3\" cy=\"16\" r=\"1.6\"/><circle cx=\"9\" cy=\"16\" r=\"1.6\"/></svg></span>\n      <b data-rank></b><span class=\"mq-lb\">{{{rowLabel}}}</span>\n      <span class=\"mq-mv\"><button type=\"button\" data-move=\"-1\" aria-label=\"{{lang.up}}\">&uarr;</button><button type=\"button\" data-move=\"1\" aria-label=\"{{lang.down}}\">&darr;</button></span>\n    </div>{{/rows}}\n  </div></div>{{/cols}}</div>{{/matrix}}\n  {{^matrix}}<div class=\"mq-items\">\n    {{#rows}}<div class=\"mq-item\" data-id=\"{{rowId}}\">\n      <span class=\"mq-grip\" aria-hidden=\"true\"><svg viewBox=\"0 0 12 20\"><circle cx=\"3\" cy=\"4\" r=\"1.6\"/><circle cx=\"9\" cy=\"4\" r=\"1.6\"/><circle cx=\"3\" cy=\"10\" r=\"1.6\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><circle cx=\"3\" cy=\"16\" r=\"1.6\"/><circle cx=\"9\" cy=\"16\" r=\"1.6\"/></svg></span>\n      <b data-rank></b><span class=\"mq-lb\">{{{rowLabel}}}</span>\n      <span class=\"mq-mv\"><button type=\"button\" data-move=\"-1\" aria-label=\"{{lang.up}}\">&uarr;</button><button type=\"button\" data-move=\"1\" aria-label=\"{{lang.down}}\">&darr;</button></span>\n    </div>{{/rows}}\n  </div>{{/matrix}}\n</div>"},"number.cart":{"kind":"number","css":".mq.mq.mq-cart{container-type:inline-size}\n.mq.mq.mq-cart .mq-cin{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}\n.mq.mq.mq-cart .mq-shelf{display:grid;grid-template-columns:repeat(var(--mq-cols,auto-fill),minmax(150px,1fr));gap:10px}\n.mq.mq.mq-cart .mq-prod{display:flex;flex-direction:column;gap:6px;padding:10px;border:1.5px solid var(--line);border-radius:calc(12px * var(--mq-rs,1));background:#fff;transition:border-color .15s,box-shadow .15s}\n.mq.mq.mq-cart .mq-prod.in{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-cart .mq-prod.cant:not(.in){opacity:.55}\n.mq.mq.mq-cart .mq-pic{aspect-ratio:4/3;border-radius:calc(8px * var(--mq-rs,1));overflow:hidden;background:#f1f3f8}\n.mq.mq.mq-cart .mq-pic img{display:block;width:100%;height:100%;object-fit:cover}\n.mq.mq.mq-cart .mq-pn{font-weight:500;line-height:1.25;min-height:2.5em}\n.mq.mq.mq-cart .mq-pp{font-weight:700;color:var(--a)}\n.mq.mq.mq-cart .mq-add{min-height:40px;border:0;border-radius:calc(8px * var(--mq-rs,1));background:var(--a);color:#fff;font:inherit;font-weight:600;cursor:pointer}\n.mq.mq.mq-cart .mq-ctl{display:none;align-items:center;justify-content:space-between;border:1.5px solid var(--a);border-radius:calc(8px * var(--mq-rs,1));overflow:hidden}\n.mq.mq.mq-cart .in .mq-add{display:none}.mq.mq.mq-cart .in .mq-ctl{display:flex}\n.mq.mq.mq-cart .mq-ctl button{width:40px;height:38px;border:0;background:var(--soft);color:var(--a);font-size:19px;cursor:pointer}\n.mq.mq.mq-cart .mq-ctl input{width:44px;min-width:0;border:0;font:inherit;font-size:16px;font-weight:700;text-align:center;color:var(--ink);background:#fff;outline:none}\n.mq.mq.mq-cart .shake{animation:mqshake .35s}\n@keyframes mqshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}\n.mq.mq.mq-cart .mq-bag{position:sticky;top:12px;padding:14px;border-radius:calc(14px * var(--mq-rs,1));background:var(--soft)}\n.mq.mq.mq-cart .mq-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}\n.mq.mq.mq-cart .mq-bh span{min-width:24px;height:24px;padding:0 7px;border-radius:calc(12px * var(--mq-rs,1));background:var(--a);color:#fff;font-size:12.5px;font-weight:700;display:inline-grid;place-items:center}\n.mq.mq.mq-cart .mq-bh.pop span{animation:mqpop .3s}\n.mq.mq.mq-cart .mq-lines{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}\n.mq.mq.mq-cart .mq-lines li{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:13.5px}\n.mq.mq.mq-cart .mq-ln{flex:1;min-width:0}.mq.mq.mq-cart .mq-lq{color:var(--mut)}\n.mq.mq.mq-cart .mq-rm{width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:16px;cursor:pointer}\n.mq.mq.mq-cart .mq-rm:hover{background:#fff;color:var(--bad)}\n.mq.mq.mq-cart .mq-none{color:var(--mut);justify-content:center;padding:14px 0!important}\n.mq.mq.mq-cart .mq-btot,.mq.mq.mq-cart .mq-bud{display:flex;justify-content:space-between;padding-top:10px;font-weight:600}\n.mq.mq.mq-cart .mq-btot b{font-size:18px}\n.mq.mq.mq-cart .mq-bud{font-size:13px;color:var(--mut);padding-bottom:6px}\n.mq.mq.mq-cart .mq-trk{background:#fff}\n.mq.mq.mq-cart.over [data-sum],.mq.mq.mq-cart.over [data-left]{color:var(--bad)}\n.mq.mq.mq-cart.over .mq-trk i{background:var(--bad)}\n@keyframes mqpop{from{transform:scale(.4)}to{transform:scale(1)}}\n@container (max-width:580px){.mq.mq.mq-cart .mq-cin{grid-template-columns:minmax(0,1fr)}.mq.mq.mq-cart .mq-shelf{grid-template-columns:repeat(var(--mq-cols,2),minmax(0,1fr))}.mq.mq.mq-cart .mq-bag{position:sticky;bottom:8px;top:auto;box-shadow:0 -4px 18px rgba(20,30,60,.12)}.mq.mq.mq-cart .mq-lines{max-height:120px}}\n@media(max-width:480px){.mq.mq.mq-cart .mq-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}","tpl":"<div class=\"mq mq-cart mq-wide\" data-kind=\"cart\"><div class=\"mq-cin\">\n  <div class=\"mq-shelf\">\n    {{#rows}}\n    <div class=\"mq-prod\" data-row=\"{{rowId}}\" data-price=\"{{price}}\">\n      <div class=\"mq-pic\">{{#img}}<img src=\"{{img}}\" alt=\"\">{{/img}}</div>\n      <div class=\"mq-pn\">{{{rowText}}}</div>\n      <div class=\"mq-pp\">{{currency}}{{priceTxt}}</div>\n      <button type=\"button\" class=\"mq-add\" data-step=\"1\">{{lang.add}}</button>\n      <div class=\"mq-ctl\"><button type=\"button\" data-step=\"-1\" aria-label=\"-1\">&minus;</button><input class=\"mq-num\" type=\"text\" inputmode=\"numeric\" maxlength=\"2\" data-row=\"{{rowId}}\" aria-label=\"{{rowPlain}}\"><button type=\"button\" data-step=\"1\" aria-label=\"+1\">+</button></div>\n    </div>\n    {{/rows}}\n  </div>\n  <div class=\"mq-bag\">\n    <div class=\"mq-bh\"><b>{{lang.cart}}</b><span data-count>0</span></div>\n    <ul class=\"mq-lines\" data-lines></ul>\n    <div class=\"mq-btot\"><span>{{lang.total}}</span><b data-sum></b></div>\n    {{#budget}}<div class=\"mq-bud\"><span>{{lang.budget}}</span><b data-left></b></div><div class=\"mq-trk\"><i data-bar></i></div>{{/budget}}\n  </div>\n</div></div>"},"single.choice":{"kind":"single","css":".mq.mq.mq-cc .mq-cards2{display:grid;grid-template-columns:repeat(var(--mq-cols,auto-fit),minmax(min(100%,190px),1fr));gap:12px}\n.mq.mq.mq-cc .mq-opt{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:calc(14px * var(--mq-rs,1));background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}\n.mq.mq.mq-cc .mq-opt:hover{border-color:var(--a);transform:translateY(-2px)}\n.mq.mq.mq-cc .mq-opt.on{border-color:var(--a);box-shadow:0 0 0 4px var(--soft)}\n.mq.mq.mq-cc .mq-cch{padding:8px 14px;background:var(--soft);color:var(--a);font-size:12.5px;font-weight:700}\n.mq.mq.mq-cc .on .mq-cch{background:var(--a);color:#fff}\n.mq.mq.mq-cc .mq-ccb{flex:1;padding:12px 14px}\n.mq.mq.mq-cc .mq-ccb ul{list-style:none;margin:8px 0 0;padding:0}\n.mq.mq.mq-cc .mq-ccb li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-weight:600}\n.mq.mq.mq-cc .mq-ccb li span{color:var(--mut);font-weight:400}\n.mq.mq.mq-cc .mq-ccs{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 14px 14px;padding:10px;border:1.5px solid var(--a);border-radius:calc(9px * var(--mq-rs,1));color:var(--a);font-weight:600}\n.mq.mq.mq-cc .on .mq-ccs{background:var(--a);color:#fff}\n.mq.mq.mq-cc .on .mq-ccs .mq-mark{border-color:#fff}\n.mq.mq.mq-cc .mq-ccn{margin-top:10px}\n.mq.mq.mq-cc .mq-ccn .mq-opt{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border-style:dashed}","tpl":"<div class=\"mq mq-cc\" data-kind=\"single\">\n  <div class=\"mq-cards2\">\n    {{#options}}{{^exclusive}}\n    <label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-cch\">{{lang.option}} {{key}}</span><span class=\"mq-ccb\">{{{label}}}</span><span class=\"mq-ccs\"><span class=\"mq-mark\"></span>{{lang.choose}}</span></label>\n    {{/exclusive}}{{/options}}\n  </div>\n  <div class=\"mq-ccn\">{{#options}}{{#exclusive}}<label class=\"mq-opt ex\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-mark\"></span><span>{{{label}}}</span></label>{{/exclusive}}{{/options}}</div>\n</div>"},"grid.swipe":{"kind":"grid","css":".mq.mq.mq-sw{max-width:440px;margin:0 auto;text-align:center;user-select:none}\n.mq.mq.mq-sw .mq-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--mut);font-weight:600}\n.mq.mq.mq-sw .mq-top button{border:0;background:none;color:var(--a);font:inherit;font-weight:600;cursor:pointer;padding:6px}\n.mq.mq.mq-sw .mq-top button:disabled{opacity:.35;cursor:default}\n.mq.mq.mq-sw .mq-deck{position:relative;height:250px}\n.mq.mq.mq-sw .mq-gr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;border-radius:calc(18px * var(--mq-rs,1));background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(20,30,60,.12);font-size:20px;font-weight:600;line-height:1.3;cursor:grab;touch-action:pan-y;transition:transform .23s ease,opacity .23s}\n.mq.mq.mq-sw .mq-gr img{max-height:130px;display:block;margin:0 auto 10px}\n.mq.mq.mq-sw .mq-gr.cur{display:flex;z-index:2}\n.mq.mq.mq-sw .mq-gr.nx{display:flex;transform:scale(.94) translateY(12px);opacity:.6;z-index:1}\n.mq.mq.mq-sw .mq-gr.fly-l{transform:translateX(-140%) rotate(-18deg)!important;opacity:0}\n.mq.mq.mq-sw .mq-gr.fly-r{transform:translateX(140%) rotate(18deg)!important;opacity:0}\n.mq.mq.mq-sw .mq-gr.fly-u{transform:translateY(-120%)!important;opacity:0}\n.mq.mq.mq-sw .mq-gr.sl{border-color:var(--bad)}.mq.mq.mq-sw .mq-gr.sr{border-color:var(--ok)}\n.mq.mq.mq-sw .mq-fin{display:none;height:250px;align-items:center;justify-content:center;border-radius:calc(18px * var(--mq-rs,1));background:var(--soft);color:var(--a);font-size:18px;font-weight:600}\n.mq.mq.mq-sw.all .mq-fin{display:flex}.mq.mq.mq-sw.all .mq-deck{display:none}\n.mq.mq.mq-sw .mq-btns{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}\n.mq.mq.mq-sw .mq-btns button{flex:1 1 0;min-width:96px;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s}\n.mq.mq.mq-sw .mq-btns button:first-child{border-color:var(--bad);color:var(--bad)}\n.mq.mq.mq-sw .mq-btns button:last-child{border-color:var(--ok);color:var(--ok)}\n.mq.mq.mq-sw .mq-btns button:first-child:hover{background:var(--bad);color:#fff}\n.mq.mq.mq-sw .mq-btns button:last-child:hover{background:var(--ok);color:#fff}\n.mq.mq.mq-sw.all .mq-btns,.mq.mq.mq-sw.all .mq-hint{visibility:hidden}\n.mq.mq.mq-sw .mq-hint{margin-top:8px;font-size:12.5px;color:var(--mut)}","tpl":"<div class=\"mq mq-sw\" data-kind=\"swipe\">\n  <div class=\"mq-top\"><span data-progress></span><button type=\"button\" data-undo>&#8630; {{lang.undo}}</button></div>\n  <div class=\"mq-deck\">\n    {{#rows}}<div class=\"mq-gr\" data-row=\"{{rowId}}\"><div>{{{rowLabel}}}</div>{{#cols}}<input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" tabindex=\"-1\" aria-hidden=\"true\">{{/cols}}</div>{{/rows}}\n  </div>\n  <div class=\"mq-fin\">{{lang.done}}</div>\n  <div class=\"mq-btns\">{{#cols}}<button type=\"button\" data-col=\"{{colValue}}\">{{{colLabel}}}</button>{{/cols}}</div>\n  <div class=\"mq-hint\">{{lang.swipeHint}}</div>\n</div>"},"multi.highlight":{"kind":"multi","css":".mq.mq.mq-hl{max-width:680px}\n.mq.mq.mq-hl .mq-para{margin:0;padding:18px 20px;border-radius:calc(12px * var(--mq-rs,1));background:#f7f8fb;font-size:18px;line-height:2}\n.mq.mq.mq-hl .mq-para .mq-opt{display:inline;padding:3px 2px;border-radius:calc(4px * var(--mq-rs,1));border-bottom:2px dashed #b8bfcc;transition:background .15s,border-color .15s}\n.mq.mq.mq-hl .mq-para .mq-opt:hover{background:var(--soft)}\n.mq.mq.mq-hl .mq-para .mq-opt.on{background:var(--soft);border-bottom:3px solid var(--a);color:var(--a)}\n.mq.mq.mq-hl .mq-para .mq-opt:focus-within{outline:none;box-shadow:0 0 0 2px var(--a)}\n.mq.mq.mq-hl .mq-hint{margin:8px 0 0;font-size:12.5px;color:var(--mut)}\n.mq.mq.mq-hl .mq-ex{margin-top:12px}\n.mq.mq.mq-hl .mq-ex .mq-opt{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px dashed var(--line);border-radius:calc(9px * var(--mq-rs,1))}\n.mq.mq.mq-hl .mq-ex .mq-opt.on{border-color:var(--a);background:var(--soft)}","tpl":"<div class=\"mq mq-hl\" data-kind=\"multi\">\n  <p class=\"mq-para\">{{#options}}{{^exclusive}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}>{{{label}}}</label> {{/exclusive}}{{/options}}</p>\n  <p class=\"mq-hint\">{{lang.hlHint}}</p>\n  <div class=\"mq-ex\">{{#options}}{{#exclusive}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"checkbox\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"{{#exclusive}} data-exclusive{{/exclusive}}><span class=\"mq-mark sq\"></span><span>{{{label}}}</span></label>{{/exclusive}}{{/options}}</div>\n</div>"},"grid.highlight":{"kind":"grid","css":".mq.mq.mq-hlg{max-width:680px}\n.mq.mq.mq-hlg .mq-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px;font-size:13px}\n.mq.mq.mq-hlg .mq-kk{display:inline-flex;align-items:center;gap:6px;font-weight:600}\n.mq.mq.mq-hlg .mq-kk::before{content:\"\";width:14px;height:14px;border-radius:calc(4px * var(--mq-rs,1));background:var(--k)}\n.mq.mq.mq-hlg .mq-kk:nth-child(1){--k:#2b8a3e}.mq.mq.mq-hlg .mq-kk:nth-child(2){--k:#c92a2a}.mq.mq.mq-hlg .mq-kk:nth-child(3){--k:#f08c00}\n.mq.mq.mq-hlg .mq-kh{color:var(--mut)}\n.mq.mq.mq-hlg .mq-para{margin:0;padding:18px 20px;border-radius:calc(12px * var(--mq-rs,1));background:#f7f8fb;font-size:18px;line-height:2}\n.mq.mq.mq-hlg .mq-gr{position:relative;padding:3px 2px;border-radius:calc(4px * var(--mq-rs,1));border-bottom:2px dashed #b8bfcc;cursor:pointer;transition:background .15s,border-color .15s}\n.mq.mq.mq-hlg .mq-gr:hover{background:#eceff5}\n.mq.mq.mq-hlg .mq-gr:focus{outline:2px solid var(--a);outline-offset:1px}\n.mq.mq.mq-hlg .mq-gr.k1{background:#d3f9d8;border-bottom:3px solid #2b8a3e}\n.mq.mq.mq-hlg .mq-gr.k2{background:#ffe3e3;border-bottom:3px solid #c92a2a}\n.mq.mq.mq-hlg .mq-gr.k3{background:#fff3bf;border-bottom:3px solid #f08c00}","tpl":"<div class=\"mq mq-hlg\" data-kind=\"hl\">\n  <div class=\"mq-key\">{{#cols}}<span class=\"mq-kk\">{{{colLabel}}}</span>{{/cols}}<span class=\"mq-kh\">{{lang.hlHint}}</span></div>\n  <p class=\"mq-para\">{{#rows}}<span class=\"mq-gr\" role=\"button\" tabindex=\"0\" data-row=\"{{rowId}}\">{{{rowLabel}}}{{#cols}}<input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" tabindex=\"-1\" aria-hidden=\"true\">{{/cols}}</span> {{/rows}}</p>\n</div>"},"number.price":{"kind":"number","css":".mq.mq.mq-price{max-width:620px}\n.mq.mq.mq-price > .mq-r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-price .mq-pl{flex:1}\n.mq.mq.mq-price .mq-in{flex:none;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:calc(9px * var(--mq-rs,1));background:#fff;overflow:hidden}\n.mq.mq.mq-price .mq-in:focus-within{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-price .mq-cur{padding:0 4px 0 12px;color:var(--mut);font-weight:600}\n.mq.mq.mq-price .mq-num{width:96px;padding:10px 12px 10px 2px;border:0;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:transparent;outline:none}\n.mq.mq.mq-price .bad .mq-in{border-color:var(--bad);background:#fff5f5}\n.mq.mq.mq-price .mq-warn{margin-top:10px;padding:10px 12px;border-radius:calc(8px * var(--mq-rs,1));background:#fff5f5;color:var(--bad);font-size:13.5px;font-weight:500}","tpl":"<div class=\"mq mq-price\" data-kind=\"number\" data-asc>\n  {{#rows}}\n  <label class=\"mq-r\"><span class=\"mq-pl\">{{{rowLabel}}}</span><span class=\"mq-in\"><span class=\"mq-cur\">{{currency}}</span><input class=\"mq-num\" type=\"text\" inputmode=\"decimal\" maxlength=\"9\" data-dec data-row=\"{{rowId}}\" aria-label=\"{{rowPlain}}\"></span></label>\n  {{/rows}}\n  <div class=\"mq-warn\" data-warn hidden>{{lang.orderHint}}</div>\n</div>"},"number.donut":{"kind":"number","css":".mq.mq.mq-donut{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px;align-items:center;max-width:680px}\n.mq.mq.mq-donut .mq-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-donut .mq-r i{flex:none;width:12px;height:12px;border-radius:calc(3px * var(--mq-rs,1))}\n.mq.mq.mq-donut .mq-r span{flex:1}\n.mq.mq.mq-donut .mq-num{width:80px;padding:9px 10px;font:inherit;font-size:16px;text-align:right;color:var(--ink);border:1.5px solid var(--line);border-radius:calc(8px * var(--mq-rs,1));background:#fff}\n.mq.mq.mq-donut .mq-num:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}\n.mq.mq.mq-donut .mq-dc{position:relative}\n.mq.mq.mq-donut svg{display:block;width:100%;transform:rotate(0deg)}\n.mq.mq.mq-donut svg .bg{stroke:#e9ecf2}\n.mq.mq.mq-donut svg .seg{transition:stroke-dasharray .3s,stroke-dashoffset .3s}\n.mq.mq.mq-donut .mq-dt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--mut)}\n.mq.mq.mq-donut .mq-dt b{font-size:26px;color:var(--ink)}\n.mq.mq.mq-donut .mq-dt small{font-size:14px;color:var(--mut)}\n@media(max-width:560px){.mq.mq.mq-donut{grid-template-columns:minmax(0,1fr)}.mq.mq.mq-donut .mq-dc{width:170px;margin:0 auto;order:-1}}","tpl":"<div class=\"mq mq-donut\" data-kind=\"number\" data-target=\"{{target}}\">\n  <div class=\"mq-dl\">\n    {{#rows}}<label class=\"mq-r\"><i style=\"background:{{color}}\"></i><span>{{{rowLabel}}}</span><input class=\"mq-num\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" data-row=\"{{rowId}}\" data-color=\"{{color}}\" aria-label=\"{{rowPlain}}\"></label>{{/rows}}\n  </div>\n  <div class=\"mq-dc mq-sumbox\">\n    <svg viewBox=\"0 0 42 42\" data-donut aria-hidden=\"true\"><circle class=\"bg\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke-width=\"6\"/></svg>\n    <div class=\"mq-dt\"><b><span data-total>0</span>{{#target}}<small> / {{target}}</small>{{/target}}</b><span>{{lang.total}}</span></div>\n  </div>\n</div>"},"grid.segmented":{"kind":"grid","css":".mq.mq.mq-gseg{display:grid;gap:0;max-width:760px}\n.mq.mq.mq-gseg .mq-gr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-gseg .mq-rl{flex:1 1 220px;font-weight:500}\n.mq.mq.mq-gseg .mq-sg{flex:1 1 300px;display:flex;border:1.5px solid var(--line);border-radius:calc(10px * var(--mq-rs,1));overflow:hidden;background:#fff}\n.mq.mq.mq-gseg .mq-cell{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 6px;border-left:1px solid var(--line);font-size:13.5px;text-align:center;transition:background .15s,color .15s}\n.mq.mq.mq-gseg .mq-cell:first-child{border-left:0}\n.mq.mq.mq-gseg .mq-cell:hover{background:var(--soft)}\n.mq.mq.mq-gseg .mq-cell.on{background:var(--a);color:#fff;font-weight:600}\n.mq.mq.mq-gseg .mq-gr.done .mq-rl{color:var(--a)}","tpl":"<div class=\"mq mq-gseg\" data-kind=\"grid\">\n  {{#rows}}\n  <div class=\"mq-gr\">\n    <div class=\"mq-rl\">{{{rowLabel}}}</div>\n    <div class=\"mq-sg\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><span>{{{colLabel}}}</span></label>{{/cols}}</div>\n  </div>\n  {{/rows}}\n</div>"},"grid.stars":{"kind":"grid","css":".mq.mq.mq-gstar{display:grid;max-width:640px}\n.mq.mq.mq-gstar .mq-gr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-gstar .mq-rl{flex:1 1 200px;font-weight:500}\n.mq.mq.mq-gstar .mq-st{display:inline-flex;gap:2px}\n.mq.mq.mq-gstar .mq-cell svg{display:block;width:32px;height:32px;fill:#e2e6ee;transition:fill .12s,transform .12s}\n.mq.mq.mq-gstar .mq-cell.fill svg,.mq.mq.mq-gstar .mq-st:hover .mq-cell svg{fill:var(--a)}\n.mq.mq.mq-gstar .mq-st .mq-cell:hover~.mq-cell svg{fill:#e2e6ee}\n.mq.mq.mq-gstar .mq-cell:hover svg{transform:scale(1.12)}\n.mq.mq.mq-gstar .mq-sc{flex:0 0 96px;font-size:13px;font-weight:600;color:var(--a)}\n@media(max-width:480px){.mq.mq.mq-gstar .mq-sc{flex-basis:auto}}","tpl":"<div class=\"mq mq-gstar\" data-kind=\"grid\">\n  {{#rows}}\n  <div class=\"mq-gr\">\n    <div class=\"mq-rl\">{{{rowLabel}}}</div>\n    <div class=\"mq-st\">{{#cols}}<label class=\"mq-cell\" title=\"{{colPlain}}\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg></label>{{/cols}}</div>\n    <span class=\"mq-sc\" data-cap></span>\n  </div>\n  {{/rows}}\n</div>"},"grid.sliders":{"kind":"grid","css":".mq.mq.mq-gsl{display:grid;max-width:640px}\n.mq.mq.mq-gsl .mq-gr{padding:12px 0;border-bottom:1px solid var(--line)}\n.mq.mq.mq-gsl .mq-hide{display:none}\n.mq.mq.mq-gsl .mq-rh{display:flex;justify-content:space-between;gap:12px;margin-bottom:2px;font-weight:500}\n.mq.mq.mq-gsl .mq-rh b{flex:none;font-size:13px;color:var(--a)}\n.mq.mq.mq-gsl .mq-ends{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mut)}","tpl":"<div class=\"mq mq-gsl\" data-kind=\"grid\">\n  {{#rows}}\n  <div class=\"mq-gr\">\n    <div class=\"mq-rh\"><span>{{{rowLabel}}}</span><b data-cap></b></div>\n    <div class=\"mq-hide\">{{#cols}}<label class=\"mq-cell\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}_{{rowId}}\" value=\"{{colValue}}\" data-row=\"{{rowId}}\" data-l=\"{{colPlain}}\" aria-label=\"{{rowPlain}}: {{colPlain}}\"></label>{{/cols}}</div>\n    <input class=\"mq-rng\" type=\"range\" min=\"0\" max=\"{{lastCol}}\" step=\"1\" value=\"{{midCol}}\" aria-label=\"{{rowPlain}}\">\n    <div class=\"mq-ends\"><span>{{{firstColLabel}}}</span><span>{{{lastColLabel}}}</span></div>\n  </div>\n  {{/rows}}\n</div>"},"single.versus":{"kind":"single","css":".mq.mq.mq-vs{max-width:640px}\n.mq.mq.mq-vs .mq-vsr{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}\n.mq.mq.mq-vs .mq-opt{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:calc(16px * var(--mq-rs,1));background:#fff;overflow:hidden;text-align:center;transition:border-color .15s,box-shadow .15s,transform .15s}\n.mq.mq.mq-vs .mq-opt:hover{border-color:var(--a);transform:translateY(-2px)}\n.mq.mq.mq-vs .mq-opt.on{border-color:var(--a);box-shadow:0 0 0 4px var(--soft)}\n.mq.mq.mq-vs .mq-vp{display:block;aspect-ratio:4/3;background:#f1f3f8}\n.mq.mq.mq-vs .mq-vp img{display:block;width:100%;height:100%;object-fit:cover}\n.mq.mq.mq-vs .mq-vp:empty{display:none}\n.mq.mq.mq-vs .mq-vt{padding:14px;font-size:17px;font-weight:600}\n.mq.mq.mq-vs .on .mq-vt{background:var(--a);color:#fff}\n.mq.mq.mq-vs .mq-vsb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:13px;font-weight:800;box-shadow:0 0 0 5px #fff;pointer-events:none}\n.mq.mq.mq-vs .mq-vsr:has(.mq-opt:nth-child(3)) .mq-vsb{display:none}\n.mq.mq.mq-vs .mq-ccn{margin-top:10px}\n.mq.mq.mq-vs .mq-ccn .mq-opt{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border-style:dashed;text-align:left}\n@media(max-width:420px){.mq.mq.mq-vs .mq-vsr{grid-template-columns:minmax(0,1fr)}}","tpl":"<div class=\"mq mq-vs\" data-kind=\"single\">\n  <div class=\"mq-vsr\">\n    {{#options}}{{^exclusive}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-vp\">{{#img}}<img src=\"{{img}}\" alt=\"\">{{/img}}</span><span class=\"mq-vt\">{{{text}}}</span></label>{{/exclusive}}{{/options}}\n    <span class=\"mq-vsb\">{{lang.vs}}</span>\n  </div>\n  <div class=\"mq-ccn\">{{#options}}{{#exclusive}}<label class=\"mq-opt\"><input class=\"mq-input\" type=\"radio\" name=\"{{qid}}\" value=\"{{value}}\" data-id=\"{{id}}\" data-label=\"{{plain}}\"><span class=\"mq-mark\"></span><span>{{{label}}}</span></label>{{/exclusive}}{{/options}}</div>\n</div>"},"text.heatmap":{"kind":"text","css":".mq.mq.mq-hm{max-width:720px}\n.mq.mq.mq-hm .mq-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:8px;font-size:13px;color:var(--mut)}\n.mq.mq.mq-hm .mq-top span:first-child{flex:1}\n.mq.mq.mq-hm .mq-top b{color:var(--a)}\n.mq.mq.mq-hm .mq-top button{border:0;background:none;color:var(--a);font:inherit;font-weight:600;cursor:pointer;padding:6px}\n.mq.mq.mq-hm .mq-img{position:relative;border-radius:calc(12px * var(--mq-rs,1));overflow:hidden;cursor:crosshair;user-select:none;border:1.5px solid var(--line)}\n.mq.mq.mq-hm.full .mq-img{cursor:default}\n.mq.mq.mq-hm .mq-img img{display:block;width:100%;height:auto;pointer-events:none}\n.mq.mq.mq-hm .mq-pin{position:absolute;width:32px;height:32px;min-width:0;padding:0;line-height:1;margin:-16px 0 0 -16px;border:3px solid #fff;border-radius:50%;background:var(--a);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3);animation:mqpop .25s}\n.mq.mq.mq-hm .mq-pin:hover{background:var(--bad)}\n@keyframes mqpop{from{transform:scale(.4)}to{transform:scale(1)}}","tpl":"<div class=\"mq mq-hm\" data-kind=\"heat\" data-max=\"{{max}}\">\n  <div class=\"mq-top\"><span>{{lang.heatHint}}</span><span><b data-n>0</b> / {{max}}</span><button type=\"button\" data-clear>{{lang.clear}}</button></div>\n  <div class=\"mq-img\">{{#img}}<img src=\"{{img}}\" alt=\"\" draggable=\"false\">{{/img}}<div class=\"mq-pins\"></div></div>\n</div>"}});
+})();
+</script>
+<script>
+(() => {
+/* ===== Sample data ===== */
+const svgPic = (bg, fg, shape) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="${bg}"/>${shape.replace(/F/g, fg)}</svg>`);
+const O = (labels, extra) => labels.map((l, i) => Object.assign({ id: 'r' + (i + 1), value: String(i + 1), label: l }, extra ? extra(i, l) : {}));
+const R = labels => labels.map((l, i) => ({ rowId: 'r' + (i + 1), rowLabel: l }));
+const C = labels => labels.map((l, i) => ({ colValue: 'c' + (i + 1), colLabel: l }));
+const NONE = (i, l) => l === 'None of these' ? { id: 'r99', value: '99', exclusive: true } : /specify/.test(l) ? { id: 'r98', value: '98', open: true } : {};
+const PICS = [
+  ['Citrus', '#ffe9a8', '#f2a900', '<circle cx="80" cy="60" r="34" fill="F"/><path d="M80 26v68M46 60h68M56 36l48 48M104 36l-48 48" stroke="#fff6d6" stroke-width="4"/>'],
+  ['Berry', '#f6d4e3', '#b8336a', '<circle cx="64" cy="66" r="22" fill="F"/><circle cx="96" cy="66" r="22" fill="F"/><circle cx="80" cy="44" r="22" fill="F"/>'],
+  ['Mint', '#d3f1e2', '#1f9d63', '<path d="M80 22c30 18 34 58 0 78-34-20-30-60 0-78z" fill="F"/><path d="M80 30v64" stroke="#d3f1e2" stroke-width="4"/>'],
+  ['Cocoa', '#ead9cc', '#6b4130', '<rect x="44" y="34" width="72" height="52" rx="8" fill="F"/><path d="M68 34v52M92 34v52M44 60h72" stroke="#ead9cc" stroke-width="4"/>'],
+  ['Vanilla', '#f7f1df', '#c9a44c', '<path d="M50 90c20-50 40-60 60-62-8 22-28 52-60 62z" fill="F"/>'],
+  ['Coconut', '#e8eef5', '#5a6b80', '<circle cx="80" cy="62" r="32" fill="F"/><circle cx="72" cy="52" r="4" fill="#e8eef5"/><circle cx="88" cy="52" r="4" fill="#e8eef5"/><circle cx="80" cy="66" r="4" fill="#e8eef5"/>']
+];
+const PRODS = [
+  ['Oat milk 1L', 2.49, '#eef3f8', '#9fb3c8', '<rect x="62" y="22" width="36" height="78" rx="6" fill="F"/><rect x="66" y="48" width="28" height="22" fill="#fff"/>'],
+  ['Greek yoghurt', 3.99, '#f3f6fb', '#4c6ef5', '<path d="M52 44h56l-7 52H59z" fill="F"/><rect x="48" y="36" width="64" height="10" rx="3" fill="#364fc7"/>'],
+  ['Crunchy granola', 4.5, '#fbf2e4', '#d9822b', '<rect x="54" y="24" width="52" height="76" rx="4" fill="F"/><circle cx="80" cy="62" r="14" fill="#ffe8cc"/>'],
+  ['Orange juice', 3.29, '#fff4e0', '#f59f00', '<rect x="60" y="34" width="40" height="66" rx="8" fill="F"/><rect x="70" y="20" width="20" height="16" rx="3" fill="#e67700"/>'],
+  ['Sourdough loaf', 4.2, '#f6efe7', '#a0703c', '<ellipse cx="80" cy="66" rx="44" ry="28" fill="F"/><path d="M58 58l12 10M76 54l12 12M94 56l10 8" stroke="#f6efe7" stroke-width="4"/>'],
+  ['Free-range eggs', 3.75, '#f4f1ea', '#e9dcc3', '<rect x="36" y="56" width="88" height="34" rx="6" fill="#c9b79a"/><ellipse cx="58" cy="54" rx="11" ry="14" fill="F"/><ellipse cx="80" cy="52" rx="11" ry="14" fill="F"/><ellipse cx="102" cy="54" rx="11" ry="14" fill="F"/>']
+];
+const SHELF = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="#f4f1ea"/>${[0, 1, 2].map(r => `<rect x="20" y="${118 + r * 124}" width="600" height="12" fill="#b08968"/>` + [0, 1, 2, 3, 4, 5].map(c => { const col = ['#e8590c', '#1c7ed6', '#2b8a3e', '#c2255c', '#f59f00', '#7048e8'][(c + r * 2) % 6]; return `<rect x="${40 + c * 96}" y="${36 + r * 124}" width="64" height="82" rx="6" fill="${col}"/><rect x="${48 + c * 96}" y="${60 + r * 124}" width="48" height="22" rx="3" fill="#fff" opacity=".85"/>`; }).join('')).join('')}</svg>`);
+const D = {
+  agree3: { title: 'Do you agree with each statement?', instruction: 'Please select one answer for each row.',
+    rows: R(['Online prices are fair', 'Delivery slots are easy to get', 'Substitutions are usually good', 'The app is easy to use']), cols: C(['Disagree', 'Neutral', 'Agree']) },
+  gridstars: { title: 'Please rate each part of your last order.', instruction: 'Please select one rating for each row.',
+    rows: R(['Freshness', 'Packaging', 'Driver', 'Value for money']), cols: C(['Poor', 'Fair', 'Good', 'Very good', 'Excellent']) },
+  versus: { title: 'Which pack design do you prefer?', instruction: 'Please select one.',
+    options: PICS.slice(0, 2).map((p, i) => ({ id: 'r' + (i + 1), value: String(i + 1), label: (i ? 'Design B' : 'Design A'), img: svgPic(p[1], p[2], p[3]) }))
+      .concat([{ id: 'r99', value: '99', label: 'No preference', exclusive: true }]) },
+  heat: { title: 'Where on this shelf would you look first?', instruction: 'Click up to 3 spots.', max: 3, img: SHELF },
+  cart: { title: 'You have $20 to spend. What would you buy this week?', instruction: 'Add products to your basket.', currency: '$', budget: 20, maxQty: 9,
+    rows: PRODS.map((p, i) => ({ rowId: 'r' + (i + 1), rowLabel: p[0], price: p[1], img: svgPic(p[2], p[3], p[4]) })) },
+  choice: { title: 'Which of these delivery plans would you choose?', instruction: 'Please select one.',
+    options: [
+      ['Plan A', '$9 / month', 'Next day', 'Yes', '2'], ['Plan B', '$14 / month', 'Same day', 'Yes', 'Unlimited'], ['Plan C', '$5 / month', '2–3 days', 'No', '1']
+    ].map((p, i) => ({ id: 'r' + (i + 1), value: String(i + 1), label: `<b>${p[0]}</b><ul><li><span>Price</span>${p[1]}</li><li><span>Delivery</span>${p[2]}</li><li><span>Free returns</span>${p[3]}</li><li><span>Users</span>${p[4]}</li></ul>` }))
+      .concat([{ id: 'r99', value: '99', label: 'I would not choose any of these', exclusive: true }]) },
+  swipe: { title: 'Would you use each of these services?', instruction: 'Swipe right if you like it, left if not.',
+    rows: R(['Plant-based cheese slices', 'Ready-to-cook curry kits', 'Detergent refill station', 'Same-hour delivery', 'Recipe-based shopping lists', 'Local produce box']),
+    cols: C(['Not for me', 'Not sure', 'Like it']) },
+  hl: { title: 'Which parts of this message appeal to you?', instruction: 'Tap every phrase you like.',
+    options: O(['Fresh groceries at your door', 'in under 30 minutes,', 'with <b>no delivery fee</b>', 'on your first three orders.', 'Choose from 5,000+ products', 'picked by local shoppers', 'who care about quality.', 'Nothing in particular'], (i, l) => /^Nothing/.test(l) ? { id: 'r99', value: '99', exclusive: true } : {}) },
+  hlg: { title: 'Mark what you like and dislike in this message.', instruction: 'Tap once for like, twice for dislike, three times to clear.',
+    rows: R(['Fresh groceries at your door', 'in under 30 minutes,', 'with <b>no delivery fee</b>', 'on your first three orders.', 'Choose from 5,000+ products', 'picked by local shoppers', 'who care about quality.']),
+    cols: C(['Like', 'Dislike']) },
+  price: { title: 'Thinking about a monthly grocery delivery pass…', instruction: 'Please enter a price for each.', currency: '$', decimals: 2,
+    rows: R(['At what price would it be <b>so cheap</b> that you would doubt its quality?', 'At what price would it be <b>a bargain</b>?', 'At what price would it start to feel <b>expensive</b>?', 'At what price would it be <b>too expensive</b> to consider?']) },
+  donut: { title: 'Of your last 100 grocery trips, how many were to each type of store?', instruction: 'The total must equal 100.', target: 100,
+    rows: R(['Supermarket', 'Online', 'Local market', 'Convenience store', 'Other']) },
+  single: { title: 'How often do you shop for groceries online?', instruction: 'Please select one.',
+    options: O(['Several times a week', 'About <b>once</b> a week', 'A few times a month <i>(2–3)</i>', 'Once a month or less', 'Other (please specify)'], NONE) },
+  multi: { title: 'Which of these matter when you pick a delivery app?', instruction: 'Please select all that apply.',
+    options: O(['Delivery speed', 'Low fees', 'Wide product range', 'Easy returns', 'Loyalty rewards', 'Other (please specify)', 'None of these'], NONE) },
+  image: { title: 'Which flavour would you try first?', instruction: 'Please select one.',
+    options: PICS.map((p, i) => ({ id: 'r' + (i + 1), value: String(i + 1), label: p[0], img: svgPic(p[1], p[2], p[3]) })) },
+  imagem: { title: 'Which flavours would you buy?', instruction: 'Please select all that apply.',
+    options: PICS.map((p, i) => ({ id: 'r' + (i + 1), value: String(i + 1), label: p[0], img: svgPic(p[1], p[2], p[3]) })) },
+  select: { title: 'Which country do you live in?', instruction: 'Please select one.',
+    options: O(['Australia', 'Brazil', 'Canada', 'France', 'Germany', 'India', 'Italy', 'Japan', 'Mexico', 'Spain', 'United Kingdom', 'United States']) },
+  grid: { title: 'How satisfied are you with each of the following?', instruction: 'Please select one answer for each row.',
+    rows: R(['Price', 'Delivery <b>speed</b>', 'Product range', 'Customer <i>service</i>']),
+    cols: C(['Very dissatisfied', 'Dissatisfied', 'Neutral', 'Satisfied', 'Very satisfied']) },
+  gridm: { title: 'Which brands do you associate with each statement?', instruction: 'Please select all that apply in each row.',
+    rows: R(['Good value for money', 'Trustworthy', 'Innovative', 'Easy to use']),
+    cols: C(['Brand A', 'Brand B', 'Brand C', 'Brand D']) },
+  bipolar: { title: 'How would you describe Brand A?', instruction: 'Please select one point for each pair.',
+    rows: [['Cheap', 'Expensive'], ['Traditional', 'Modern'], ['Simple', 'Complex'], ['Local', 'Global']].map((p, i) => ({ rowId: 'r' + (i + 1), rowLabel: p[0], rowRight: p[1] })),
+    cols: C(['1', '2', '3', '4', '5', '6', '7']) },
+  sort: { title: 'Sort each feature by how much you need it.', instruction: 'Tap a group for each card. Tap a sorted item to undo.',
+    rows: R(['Same-day delivery', 'Price match', 'Recipe ideas', 'Reusable bags', 'Live chat', 'Scheduled orders']),
+    cols: C(['Must have', 'Nice to have', 'Not needed']) },
+  maxdiff: { title: 'Which of these is most and least important to you?', instruction: 'Select one in each column.',
+    bestLabel: 'Most', worstLabel: 'Least', rows: R(['Low prices', 'Fast delivery', 'Fresh produce', 'Eco packaging', 'Easy app']) },
+  nps: { title: 'How likely are you to recommend us to a friend or colleague?', instruction: 'Please select one.',
+    lowLabel: 'Not at all likely', highLabel: 'Extremely likely',
+    options: Array.from({ length: 11 }, (_, i) => ({ id: 'r' + (i + 1), value: String(i), label: String(i) })) },
+  stars: { title: 'How would you rate your last order overall?', instruction: 'Please select one.', options: O(['Poor', 'Fair', 'Good', 'Very good', 'Excellent']) },
+  faces: { title: 'How did you feel about the delivery?', instruction: 'Please select one.', options: O(['Very unhappy', 'Unhappy', 'Neutral', 'Happy', 'Very happy']) },
+  thumbs: { title: 'Did this answer your question?', instruction: 'Please select one.', options: O(['Yes', 'No']) },
+  seg: { title: 'The checkout process was easy to complete.', instruction: 'Please select one.',
+    options: O(['Strongly disagree', 'Disagree', 'Somewhat disagree', 'Neutral', 'Somewhat agree', 'Agree', 'Strongly agree']) },
+  rslider: { title: 'How much do you trust online reviews?', instruction: 'Move the slider to answer.',
+    options: O(['Not at all', 'Slightly', 'Moderately', 'Very', 'Completely']) },
+  text: { title: 'What is the main reason for your rating?', instruction: 'Please be as specific as possible.', maxlen: 300 },
+  fields: { title: 'Which grocery brands come to mind first?', instruction: 'Please type up to three.', maxlen: 60, rows: R(['First brand', 'Second brand', 'Third brand']) },
+  sum: { title: 'Split 100 points by how important each factor is to you.', instruction: 'The total must equal 100.', target: 100,
+    rows: R(['Price', 'Quality', 'Brand', 'Convenience', 'Sustainability']) },
+  step: { title: 'Split 100 points by how important each factor is to you.', instruction: 'The total must equal 100.', target: 100, step: 10,
+    rows: R(['Price', 'Quality', 'Brand', 'Convenience', 'Sustainability']) },
+  sliders: { title: 'What share of your weekly shop is bought online?', instruction: 'Move each slider.', lo: 0, hi: 100, step: 5, unit: '%',
+    rows: R(['Fresh food', 'Household', 'Drinks']) },
+  rank: { title: 'Rank your top 3 reasons for choosing a store.', instruction: 'Tap 1st, 2nd and 3rd.', max: 3,
+    rows: R(['Low prices', 'Close to home', 'Fresh produce', 'Short queues', 'Loyalty points', 'Parking']) },
+  sumgrid: { title: 'Split 100 points for each kind of shop.', instruction: 'Each column must total 100.', target: 100,
+    rows: R(['Price', 'Quality', '<b>Brand</b>', 'Convenience']), cols: C(['Weekday shop', 'Weekend shop']) },
+  stepgrid: { title: 'Split 100 points for each kind of shop.', instruction: 'Each column must total 100.', target: 100, step: 10,
+    rows: R(['Price', 'Quality', 'Brand', 'Convenience']), cols: C(['Weekday', 'Weekend', 'Holidays']) },
+  rankgrid: { title: 'Rank your top 3 reasons for each store.', instruction: 'Tap 1st, 2nd and 3rd in each column.', max: 3,
+    rows: R(['Low prices', 'Close to home', 'Fresh produce', 'Short queues', 'Parking']), cols: C(['Store A', 'Store B']) },
+  draggrid: { title: 'Order these for each store.', instruction: 'Most important at the top.',
+    rows: R(['Low prices', 'Close to home', 'Fresh produce', 'Short queues']), cols: C(['Store A', 'Store B']) },
+  fieldsgrid: { title: 'Name up to two brands for each category.', instruction: 'Please type your answers.', maxlen: 60,
+    rows: R(['Coffee', 'Tea', 'Snacks']), cols: C(['First brand', 'Second brand']) },
+  drag: { title: 'Put these in order of importance.', instruction: 'Most important at the top.',
+    rows: R(['Low prices', 'Close to home', 'Fresh produce', 'Short queues', 'Loyalty points']) }
+};
+
+
+const G = [
+  // [category, registry key, sample data, name, Decipher question, description, options]
+  ['choice','single.list','single','Classic list','Radio','Clean, tappable rows with an "Other, specify" box that opens inside the option.'],
+  ['choice','single.cards','single','Answer cards','Radio','Big lettered cards that work well when there are only a few answers.'],
+  ['choice','single.pills','single','Pills','Radio','Compact rounded buttons that wrap neatly, even on small phones.'],
+  ['choice','single.keys','single','Keyboard buttons','Radio','Lettered answers; respondents can also press A, B, C on the keyboard.'],
+  ['choice','single.image','image','Image cards','Radio','Pictures as answers, laid out as a responsive grid.'],
+  ['choice','single.versus','versus','A vs B','Radio','Two options side by side with a VS badge and a "No preference" bar.'],
+  ['choice','multi.list','multi','Checkbox list','Checkbox','Multi select in two columns with "Other" and an exclusive "None of these".',{cols:2}],
+  ['choice','multi.cards','multi','Tick cards','Checkbox','Card grid with ticks; "None of these" clears the rest.'],
+  ['choice','multi.chips','multi','Chips','Checkbox','Tag-style chips for long lists of short answers.'],
+  ['choice','multi.toggles','multi','Toggle switches','Checkbox','On/off switches, familiar from phone settings.'],
+  ['choice','multi.image','imagem','Image multi select','Checkbox','Pick up to two pictures; the rest dim once the limit is reached.',{max:2}],
+  ['choice','select.styled','select','Styled dropdown','Select','A clean dropdown that matches the rest of the survey.'],
+  ['choice','select.search','select','Searchable dropdown','Select','Type to filter long lists like countries or brands.'],
+  ['grid','grid.table','grid','Classic grid','Radio grid','A tidy table on desktop that turns into stacked cards on phones.'],
+  ['grid','grid.rowcards','grid','Row cards','Radio grid','Each row as a card with button answers.'],
+  ['grid','grid.carousel','grid','Carousel','Radio grid','One row at a time; it moves to the next row after each answer.'],
+  ['grid','grid.accordion','grid','Accordion','Radio grid','Rows fold away once answered, showing the chosen answer.'],
+  ['grid','grid.bipolar','bipolar','Bipolar scale','Radio grid','Word pairs at each end, such as Cheap … Expensive.'],
+  ['grid','grid.dropdowns','grid','Dropdown per row','Radio grid','Saves space when each row has many answer columns.'],
+  ['grid','grid.segmented','agree3','Segmented rows','Radio grid','A connected button bar per row, ideal for Yes / No or Agree scales.'],
+  ['grid','grid.stars','gridstars','Stars per row','Radio grid','Rate each item with stars; the chosen label shows beside them.'],
+  ['grid','grid.sliders','grid','Slider per row','Radio grid','Each row becomes a slider that snaps to the scale points.'],
+  ['grid','grid.cardsort','sort','Card sort','Radio grid','Sort cards into groups one at a time; tap a sorted item to undo.'],
+  ['grid','gridm.table','gridm','Checkbox grid','Checkbox grid','Brand association grid with ticks.'],
+  ['grid','gridm.chips','gridm','Row chips','Checkbox grid','Multi select per row as chips.'],
+  ['rating','rating.nps','nps','NPS 0–10','Radio','The classic recommend scale with end labels.'],
+  ['rating','rating.stars','stars','Star rating','Radio','Hover to preview, click to rate; the label appears underneath.'],
+  ['rating','rating.faces','faces','Faces','Radio','Sad to happy faces for any number of points.'],
+  ['rating','rating.thumbs','thumbs','Thumbs up / down','Radio','A quick two-option yes / no.'],
+  ['rating','rating.segmented','seg','Segmented scale','Radio','A 1–7 agreement bar that stacks vertically on phones.'],
+  ['rating','rating.slider','rslider','Slider scale','Radio','A slider that snaps to labelled points.'],
+  ['number','number.autosum','sum','Autosum','Number','Points that must add to 100, with a live total and progress bar.'],
+  ['number','number.autosum','sumgrid','Autosum grid','Number grid','Each column totals 100; rows stack with column names on phones.'],
+  ['number','number.steppers','step','Steppers','Number','Plus and minus buttons in steps of 10.'],
+  ['number','number.steppers','stepgrid','Stepper grid','Number grid','Steppers for several columns, each with its own total.'],
+  ['number','number.sliders','sliders','Number sliders','Number','Percentage sliders; a row stays blank until it is moved.'],
+  ['number','number.donut','donut','Allocation donut','Number','Allocation with a live donut chart.'],
+  ['rank','rank.tap','rank','Tap to rank','Number','Tap 1st, 2nd and 3rd; tap again to undo.'],
+  ['rank','rank.drag','drag','Drag to order','Number','Drag with mouse or finger, or use the arrow buttons.'],
+  ['rank','rank.tap','rankgrid','Rank per column','Number grid','Rank the top 3 separately for each store.'],
+  ['rank','rank.drag','draggrid','Drag per column','Number grid','A separate drag list for each column.'],
+  ['rank','maxdiff.table','maxdiff','MaxDiff','Radio grid','Most and least important; one item can’t be both.'],
+  ['text','text.area','text','Text box with counter','Textarea','Shows how many characters are left.'],
+  ['text','text.line','text','Single line','Text','A clean underlined answer line.'],
+  ['text','text.multi','fields','Numbered answers','Text','Up to three short answers, numbered as they are filled.'],
+  ['text','text.multi','fieldsgrid','Text grid','Text grid','Two brands for each category.'],
+  ['advanced','number.cart','cart','Shopping cart','Number','Products with prices, a basket, a running total and a $20 budget.'],
+  ['advanced','single.choice','choice','Choice cards','Radio','Conjoint-style plan cards with an attribute list and a "none" option.'],
+  ['advanced','grid.swipe','swipe','Swipe cards','Radio grid','Swipe right if you like it, left if not; undo any card.'],
+  ['advanced','multi.highlight','hl','Text highlighter','Checkbox','Tap the phrases of a message that appeal to you.'],
+  ['advanced','grid.highlight','hlg','Like / dislike highlighter','Radio grid','Tap once for like, twice for dislike.'],
+  ['advanced','number.price','price','Price questions','Float','Van Westendorp prices with a warning when the order is off.'],
+  ['advanced','text.heatmap','heat','Click heatmap','Text','Click up to three spots on a shelf picture.']
+];
+const CATS = { choice: ['Choice', '#2f6fd6'], grid: ['Grids', '#d9480f'], rating: ['Ratings', '#d99a00'], number: ['Numbers', '#2b8a3e'], rank: ['Ranking', '#7048e8'], text: ['Text', '#0c8599'], advanced: ['Advanced', '#c2255c'] };
+const BRAND = () => (getComputedStyle(document.documentElement).getPropertyValue('--brand') || '#c62f28').trim() || '#c62f28';
+const sample = k => { const d = JSON.parse(JSON.stringify(D[k])); const t = d.title, i = d.instruction; delete d.title; delete d.instruction; d.qid = 'S' + k; return { d, t, i }; };
+const MUS = document.getElementById('qs-mustache').textContent, LIBSRC = document.getElementById('qs-lib').textContent;
+const $q = s => document.querySelector(s);
+const grid = $q('#qsgrid'), cats = $q('#qscats'), qin = $q('#qsq'), modal = $q('#qsm'), body = $q('#qsBody');
+const COLS = ['single.list', 'single.cards', 'single.keys', 'single.image', 'multi.list', 'multi.cards', 'multi.toggles', 'multi.image', 'rank.tap', 'number.cart'];
+const SWATCH = ['', '#2f6fd6', '#2b8a3e', '#7048e8', '#0c8599', '#1b1f2a'];
+const LOOK0 = { accent: '', radius: 1, size: 15, font: '', cols: '', max: '' };
+let look = Object.assign({}, LOOK0);
+let cat = '', qry = '', cur = -1, mode = innerWidth < 700 ? 'mobile' : 'desktop', lastCard = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const list = () => G.map((g, i) => ({ g, i })).filter(({ g }) => (!cat || g[0] === cat) && (!qry || (g[3] + ' ' + g[4] + ' ' + g[5] + ' ' + CATS[g[0]][0]).toLowerCase().includes(qry)));
+
+function drawCats() {
+  const n = c => G.filter(g => !c || g[0] === c).length;
+  cats.innerHTML = [['', 'All styles', 'var(--text)']].concat(Object.keys(CATS).map(k => [k, CATS[k][0], CATS[k][1]]))
+    .map(([k, l, c]) => `<button type="button" class="cat" data-c="${k}" style="--c:${c}" aria-pressed="${cat === k}">${k ? '<i></i>' : ''}${l} <span>${n(k)}</span></button>`).join('');
+}
+let io;
+function drawGrid() {
+  const L = list();
+  grid.innerHTML = L.map(({ g, i }, n) => `<button type="button" class="dcard" data-i="${i}" style="--c:${CATS[g[0]][1]}" aria-label="Open style: ${esc(g[3])}">
+    <div class="pv qs-pv"><div class="qs-mini" inert aria-hidden="true"></div></div>
+    <div class="dc-b"><span class="dc-k">${CATS[g[0]][0]} · ${g[4]}</span><h3>${esc(g[3])}</h3><p>${esc(g[5])}</p><span class="dc-go">Try it <b>→</b></span></div></button>`).join('')
+    || '<div class="dempty">No style matches that search.</div>';
+  if (io) io.disconnect();
+  io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { thumb(e.target); io.unobserve(e.target); } }), { rootMargin: '200px' }) : null;
+  grid.querySelectorAll('.dcard').forEach(c => io ? io.observe(c) : thumb(c));
+}
+function fitThumb(c) { const m = c.querySelector('.qs-mini'), w = c.querySelector('.qs-pv').clientWidth; if (m && w) m.style.transform = `scale(${w / 620})`; }
+function thumb(c) {
+  const g = G[+c.dataset.i], m = c.querySelector('.qs-mini'), s = sample(g[2]);
+  try { MQ.theme({ accent: BRAND() }); MQ.use(m, g[1], Object.assign({ data: s.d }, g[6] || {})); } catch (e) { m.textContent = ''; }
+  fitThumb(c);
+}
+addEventListener('resize', () => grid.querySelectorAll('.dcard').forEach(fitThumb));
+
+const DOC = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+html,body{margin:0;background:#fff;color:#1b1f2a;font:15px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sv{padding:22px 22px 30px}.sv h2{margin:0 0 4px;font-size:18px;line-height:1.3}.sv p{margin:0 0 18px;color:#6a665f;font-style:italic;font-size:13.5px}
+.bar{height:4px;background:#f0ece6}.bar i{display:block;height:100%;width:38%;background:var(--b)}
+@media(max-width:480px){.sv{padding:18px 14px 24px}}
+</style></head><body><div class="bar"><i></i></div><div class="sv"><h2 id="t"></h2><p id="i"></p><div id="m"></div></div></body></html>`;
+function stage() {
+  const g = G[cur], s = sample(g[2]), st = body.querySelector('.stage'), fr = body.querySelector('iframe');
+  st.dataset.mode = mode;
+  fr.onload = () => {
+    const w = fr.contentWindow, d = fr.contentDocument;
+    w.eval(MUS); w.eval(LIBSRC);
+    d.documentElement.style.setProperty('--b', BRAND());
+    d.getElementById('t').textContent = s.t; d.getElementById('i').textContent = s.i;
+    const th = { accent: look.accent || BRAND(), radius: look.radius, size: look.size };
+    if (look.font) th.font = look.font;
+    w.MQ.theme(th);
+    if (look.accent) d.documentElement.style.setProperty('--b', look.accent);
+    const o = Object.assign({ data: s.d }, g[6] || {});
+    if (look.cols !== '' && COLS.includes(g[1])) o.cols = +look.cols;
+    if (look.max !== '' && /^multi\./.test(g[1])) o.max = +look.max;
+    w.MQ.use(d.getElementById('m'), g[1], o);
+    const fit = () => { fr.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px'; };
+    fit(); new w.ResizeObserver(fit).observe(d.body);
+    ['click', 'input', 'focusin', 'pointerup'].forEach(t => d.addEventListener(t, () => setTimeout(fit, 30)));
+  };
+  fr.srcdoc = DOC;
+}
+function open(i) {
+  cur = i; const g = G[i], L = list(), pos = L.findIndex(x => x.i === i);
+  $q('#qsHead').style.setProperty('--c', CATS[g[0]][1]);
+  $q('#qsCat').textContent = CATS[g[0]][0]; $q('#qsTitle').textContent = g[3];
+  $q('#qsCnt').textContent = (pos + 1) + ' / ' + L.length;
+  modal.querySelectorAll('#qsMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  body.innerHTML = `<div class="qs-meta"><span class="chip">${esc(g[4])}</span><span class="chip">Desktop and mobile</span><span class="chip">Keeps Decipher data and validation</span></div>
+    <p class="qs-desc">${esc(g[5])}</p>
+    <div class="qs-cz" id="qsCz" aria-label="Customize this style"></div>
+    <div class="stage" data-mode="${mode}"><div class="frame"><iframe class="qs-if" title="${esc(g[3])} preview"></iframe></div></div>
+    <button type="button" class="link qs-reset">Reset</button>`;
+  drawCz();
+  stage();
+  if (modal.hidden) { modal.hidden = false; document.body.style.overflow = 'hidden'; $q('#qsClose').focus(); }
+}
+function seg(key, label, items) {
+  return `<div class="qs-cg"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${items.map(([v, t]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${String(look[key]) === String(v)}">${t}</button>`).join('')}</div></div>`;
+}
+function drawCz() {
+  const g = G[cur], box = body.querySelector('#qsCz');
+  const sw = SWATCH.map(c => `<button type="button" class="qs-sw" data-k="accent" data-v="${c}" style="--s:${c || BRAND()}" aria-label="${c ? 'Colour ' + c : 'Brand colour'}" aria-pressed="${look.accent === c}"></button>`).join('');
+  box.innerHTML = `<b class="qs-czh">Customize the look</b>
+    <div class="qs-cg"><span>Colour</span><div class="qs-sws">${sw}<label class="qs-sw qs-pick" aria-label="Pick any colour" style="--s:${look.accent && !SWATCH.includes(look.accent) ? look.accent : 'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)'}"><input type="color" value="${look.accent || '#c62f28'}"></label></div></div>
+    ${seg('radius', 'Corners', [[0, 'Square'], [1, 'Soft'], [2.25, 'Round']])}
+    ${seg('size', 'Text', [[14, 'S'], [15, 'M'], [17, 'L']])}
+    ${seg('font', 'Font', [['', 'Standard'], ['Georgia, serif', 'Serif'], ['"Trebuchet MS", sans-serif', 'Rounded']])}
+    ${COLS.includes(g[1]) ? seg('cols', 'Columns', [['', 'Auto'], [1, '1'], [2, '2'], [3, '3']]) : ''}
+    ${/^multi\./.test(g[1]) && g[1] !== 'multi.highlight' ? seg('max', 'Max picks', [['', 'Any'], [2, '2'], [3, '3']]) : ''}
+    <button type="button" class="qs-rl" data-reset>Reset look</button>`;
+}
+body.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]');
+  if (b && b.tagName === 'BUTTON') { look[b.dataset.k] = b.dataset.k === 'accent' || b.dataset.k === 'font' ? b.dataset.v : (b.dataset.v === '' ? '' : +b.dataset.v); drawCz(); stage(); }
+  if (e.target.closest('[data-reset]')) { look = Object.assign({}, LOOK0); drawCz(); stage(); }
+});
+body.addEventListener('input', e => { if (e.target.matches('.qs-pick input')) { look.accent = e.target.value; clearTimeout(body._t); body._t = setTimeout(() => { drawCz(); stage(); }, 120); } });
+function close() { modal.hidden = true; body.innerHTML = ''; document.body.style.overflow = ''; if (lastCard) lastCard.focus(); }
+function step(n) { const L = list(); if (!L.length) return; const p = L.findIndex(x => x.i === cur); open(L[(p + n + L.length) % L.length].i); }
+
+cats.addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; cat = b.dataset.c; drawCats(); drawGrid(); });
+qin.addEventListener('input', () => { qry = qin.value.trim().toLowerCase(); drawGrid(); });
+grid.addEventListener('click', e => { const c = e.target.closest('.dcard'); if (c) { lastCard = c; open(+c.dataset.i); } });
+$q('#qsClose').addEventListener('click', close);
+$q('#qsPrev').addEventListener('click', () => step(-1));
+$q('#qsNext').addEventListener('click', () => step(1));
+$q('#qsMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; modal.querySelectorAll('#qsMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); stage(); });
+body.addEventListener('click', e => { if (e.target.closest('.qs-reset')) stage(); });
+modal.addEventListener('click', e => { if (e.target === modal) close(); });
+document.addEventListener('keydown', e => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowRight' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) step(1);
+  if (e.key === 'ArrowLeft' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) step(-1);
+});
+$q('#qsTotal').textContent = G.length + ' styles';
+const PANES = { demos: $q('#demos'), styles: $q('#styles') };
+function pane(id, scroll) {
+  Object.keys(PANES).forEach(k => {
+    const on = k === id; PANES[k].hidden = !on;
+    const bx = document.querySelector('.ex-box[data-pane="' + k + '"]');
+    if (bx) bx.setAttribute('aria-expanded', on);
+  });
+  if (id && id === 'styles') grid.querySelectorAll('.dcard').forEach(fitThumb);
+  if (id && scroll) setTimeout(() => PANES[id].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 30);
+}
+document.addEventListener('click', e => {
+  const bx = e.target.closest('.ex-box');
+  if (bx) { const id = bx.dataset.pane; pane(PANES[id].hidden ? id : '', !PANES[id].hidden ? false : true); return; }
+  const a = e.target.closest('a[href="#demos"],a[href="#styles"]');
+  if (a) { e.preventDefault(); pane(a.getAttribute('href').slice(1), true); }
+});
+const h0 = location.hash.replace('#', '');
+pane(PANES[h0] ? h0 : '', !!PANES[h0]);
+$q('#exDemoN').textContent = (document.querySelectorAll('#dgrid .dcard').length || 31);
+$q('#exStyleN').textContent = G.length;
+drawCats(); drawGrid();
+
+})();
 </script>
 </body>
 </html>
