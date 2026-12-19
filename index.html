@@ -625,7 +625,7 @@ body{font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smooth
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
 .skip:focus{top:12px}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
 .survey{font-size:17px}
 
@@ -692,9 +692,9 @@ body{font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smooth
 /* ---------- Hero ---------- */
 .hero{padding:clamp(40px,7vw,92px) 0 clamp(24px,4vw,48px)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.83rem;font-weight:500;color:var(--muted);box-shadow:var(--sh-1);margin:0 0 22px}
-.badge i{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:600;font-size:.76rem}
-.badge i::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:ping 2.2s infinite}
+.hbadge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.83rem;font-weight:500;color:var(--muted);box-shadow:var(--sh-1);margin:0 0 22px}
+.hbadge i{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:600;font-size:.76rem}
+.hbadge i::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:ping 2.2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 50%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 .hero h1{font-size:clamp(2.55rem,6.2vw,4.6rem);line-height:.98;letter-spacing:-.045em;font-weight:750;margin:0 0 20px;text-wrap:balance}
 .hero .role{font-size:1.02rem;color:var(--text);margin:0 0 6px;font-weight:500}
@@ -708,8 +708,8 @@ body{font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smooth
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;box-shadow:var(--sh-1)}
 .stats>div{padding:14px 16px;border-left:1px solid var(--line)}
 .stats>div:first-child{border-left:0}
-.stats b{display:block;font-size:1.65rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.stats span{display:block;font-size:.78rem;color:var(--muted);line-height:1.3;margin-top:2px}
+.stats b{display:block;color:var(--text);font-size:1.65rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats span{display:block;opacity:1;font-size:.78rem;color:var(--muted);line-height:1.3;margin-top:2px}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div:nth-child(3){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* hero visual */
@@ -770,20 +770,20 @@ body{font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smooth
 
 /* ---------- Capabilities ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.cap{grid-column:span 4;position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
-.cap::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,-20%),color-mix(in srgb,var(--brand) 9%,transparent),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
-.cap:hover{border-color:var(--line-2);box-shadow:var(--sh-2);transform:translateY(-2px)}
-.cap:hover::before{opacity:1}
-.cap.w6{grid-column:span 6}
-.cap .ci{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
-.cap h3{margin:4px 0 0;font-size:1.06rem;letter-spacing:-.015em;line-height:1.25}
-.cap p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
-.cap code{margin-top:auto;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 .74rem/1 var(--mono);padding:7px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
-.cap code b{color:var(--brand);font-weight:600}
-.cap .mini{margin-top:6px;border-radius:10px;font-size:12px}
-.cap .mini .code{padding:10px 0;font-size:11.5px;line-height:1.65}
-@media (max-width:980px){.cap,.cap.w6{grid-column:span 6}}
-@media (max-width:620px){.cap,.cap.w6{grid-column:1/-1}}
+.xcap{grid-column:span 4;position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.xcap::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,-20%),color-mix(in srgb,var(--brand) 9%,transparent),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.xcap:hover{border-color:var(--line-2);box-shadow:var(--sh-2);transform:translateY(-2px)}
+.xcap:hover::before{opacity:1}
+.xcap.w6{grid-column:span 6}
+.xcap .ci{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
+.xcap h3{margin:4px 0 0;font-size:1.06rem;letter-spacing:-.015em;line-height:1.25}
+.xcap p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.xcap code{margin-top:auto;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 .74rem/1 var(--mono);padding:7px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.xcap code b{color:var(--brand);font-weight:600}
+.xcap .mini{margin-top:6px;border-radius:10px;font-size:12px}
+.xcap .mini .code{padding:10px 0;font-size:11.5px;line-height:1.65}
+@media (max-width:980px){.xcap,.xcap.w6{grid-column:span 6}}
+@media (max-width:620px){.xcap,.xcap.w6{grid-column:1/-1}}
 
 /* ---------- Work (demos + styles) ---------- */
 .ws-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -1087,7 +1087,7 @@ footer a:hover{text-decoration:underline}
   .marq-tr{animation:none;flex-wrap:wrap;width:auto}
   .marq ul[aria-hidden]{display:none}
   .marq ul{flex-wrap:wrap;justify-content:center}
-  .hv-chip,.badge i::before,.caret{animation:none}
+  .hv-chip,.hbadge i::before,.caret{animation:none}
   .js-motion .rv-up{opacity:1;transform:none}
 }
 :root.rm .marq-tr{animation:none}
@@ -1149,11 +1149,11 @@ footer a:hover{text-decoration:underline}
   .marq{margin-top:28px}
   .marq li{padding:11px 16px;font-size:.8rem}
   .bento{gap:8px}
-  .cap{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;padding:14px;align-items:start}
-  .cap .ci{width:36px;height:36px;border-radius:10px;grid-row:span 2}
-  .cap h3{margin:0;font-size:.98rem}
-  .cap p{font-size:.86rem}
-  .cap .mini,.cap code{display:none}
+  .xcap{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;padding:14px;align-items:start}
+  .xcap .ci{width:36px;height:36px;border-radius:10px;grid-row:span 2}
+  .xcap h3{margin:0;font-size:.98rem}
+  .xcap p{font-size:.86rem}
+  .xcap .mini,.xcap code{display:none}
   .tool{padding:16px;gap:8px}
   .tool ul{display:none}
   .tool .go{padding-top:6px}
@@ -1202,7 +1202,7 @@ footer a:hover{text-decoration:underline}
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="wrap hero-in">
     <div>
-      <p class="badge rv-up"><i>Live</i>Every question on this page is answerable</p>
+      <p class="hbadge rv-up"><i>Live</i>Every question on this page is answerable</p>
       <h1 id="heroTitle" class="rv-up" style="--d:.05s">Survey components people actually want to click.</h1>
       <p class="role rv-up" style="--d:.1s">Manivannan K <span>· Senior Survey Programmer · Decipher (Forsta)</span></p>
       <p class="typer rv-up" style="--d:.12s" aria-hidden="true">&gt; I build <span id="typer"></span><span class="caret">▍</span></p>
@@ -1270,61 +1270,61 @@ footer a:hover{text-decoration:underline}
       </div>
     </div>
     <div class="bento" id="capGrid">
-      <article class="cap w6 rv-up">
+      <article class="xcap w6 rv-up">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
         <h3>Decipher XML programming</h3>
         <p>Questions, loops, blocks, res tags and exec logic written directly in survey.xml, following clear house conventions.</p>
         <div class="win mini" aria-hidden="true"><pre class="code"><span class="l"><span class="tk-t">&lt;loop</span> <span class="tk-a">label</span>=<span class="tk-s">"L1"</span> <span class="tk-a">vars</span>=<span class="tk-s">"brand"</span><span class="tk-t">&gt;</span></span><span class="l">  <span class="tk-t">&lt;radio</span> <span class="tk-a">label</span>=<span class="tk-s">"Q1_[loopvar: label]"</span><span class="tk-t">&gt;</span></span><span class="l">    <span class="tk-t">&lt;title&gt;</span>How likely are you to buy [loopvar: brand]?<span class="tk-t">&lt;/title&gt;</span></span></pre></div>
       </article>
-      <article class="cap w6 rv-up" style="--d:.05s">
+      <article class="xcap w6 rv-up" style="--d:.05s">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></span>
         <h3>Forsta survey development</h3>
         <p>End-to-end builds on Forsta Surveys: setup, styles, quotas, test links and support once the study is live.</p>
         <div class="win mini" aria-hidden="true"><pre class="code"><span class="l"><span class="tk-c"># questionnaire → survey.xml → test link → live</span></span><span class="l"><span class="tk-t">&lt;quota</span> <span class="tk-a">label</span>=<span class="tk-s">"Q_Specialty"</span> <span class="tk-a">sheet</span>=<span class="tk-s">"Specialty"</span><span class="tk-t">/&gt;</span></span><span class="l"><span class="tk-t">&lt;term</span> <span class="tk-a">label</span>=<span class="tk-s">"T_S2"</span> <span class="tk-a">cond</span>=<span class="tk-s">"S2.r99"</span><span class="tk-t">&gt;</span>S2 not qualified<span class="tk-t">&lt;/term&gt;</span></span></pre></div>
       </article>
-      <article class="cap rv-up">
+      <article class="xcap rv-up">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 15.5c.4.6 1 1 1.8 1 1 0 1.7-.6 1.7-1.6V10M15.2 16.3c.4.2.9.3 1.4.3 1 0 1.6-.5 1.6-1.3 0-1.7-3-1.2-3-2.9 0-.8.6-1.3 1.6-1.3.5 0 .9.1 1.2.3"/></svg></span>
         <h3>Advanced JavaScript</h3>
         <p>Custom question types and same-page logic in plain JavaScript, delivered as drop-in code for the right slot.</p>
         <code>&lt;style name=<b>"question.after"</b>&gt;</code>
       </article>
-      <article class="cap rv-up" style="--d:.05s">
+      <article class="xcap rv-up" style="--d:.05s">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1.2-1.6-1.2-2.8 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></span>
         <h3>Custom HTML and CSS</h3>
         <p>Layouts that hold up on desktop and phone, styled to each study’s look without breaking platform features.</p>
         <code>@container sv (<b>max-width:600px</b>)</code>
       </article>
-      <article class="cap rv-up" style="--d:.1s">
+      <article class="xcap rv-up" style="--d:.1s">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5v1a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-1M12 12.5v3"/></svg></span>
         <h3>Complex survey logic</h3>
         <p>Skip logic, conditions, piping and dynamic text across long, branching questionnaires.</p>
         <code>cond=<b>"Q3.r2 and not Q4.r99"</b></code>
       </article>
-      <article class="cap rv-up">
+      <article class="xcap rv-up">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
         <h3>Quotas and validations</h3>
         <p>Quota sheets, verify ranges, autosum totals and custom validate blocks with clear error messages.</p>
         <code>verify=<b>"range(0,100)"</b></code>
       </article>
-      <article class="cap rv-up" style="--d:.05s">
+      <article class="xcap rv-up" style="--d:.05s">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
         <h3>Randomization and piping</h3>
         <p>Row, column and block shuffles with anchored options, and earlier answers piped into later questions.</p>
         <code>shuffle=<b>"rows"</b> · [pipe: Q2]</code>
       </article>
-      <article class="cap rv-up" style="--d:.1s">
+      <article class="xcap rv-up" style="--d:.1s">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 3v3h6V3M12 10v6M9 13h6"/></svg></span>
         <h3>Patient chart programming</h3>
         <p>Multi-patient record grids for healthcare studies, with per-cell checks and treatment journeys.</p>
         <code>Patient <b>1</b> · 2 · 3</code>
       </article>
-      <article class="cap w6 rv-up">
+      <article class="xcap w6 rv-up">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
         <h3>Multi-language surveys</h3>
         <p>Multi-country setups, including right-to-left languages, with respondent text kept in res tags.</p>
         <code>&lt;res label=<b>"sumErr"</b>&gt;</code>
       </article>
-      <article class="cap w6 rv-up" style="--d:.05s">
+      <article class="xcap w6 rv-up" style="--d:.05s">
         <span class="ci" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
         <h3>Survey QA and data quality</h3>
         <p>Logic, routing and look-and-feel reviews before the test link, plus speeder, straightliner and attention checks.</p>
@@ -3780,7 +3780,7 @@ if (hv && !RM && matchMedia('(pointer:fine)').matches) {
 }
 
 /* capability spotlight */
-$('#capGrid').addEventListener('pointermove', e => { const c = e.target.closest('.cap'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+$('#capGrid').addEventListener('pointermove', e => { const c = e.target.closest('.xcap'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 
 /* process timeline progress */
 const tl = $('#timeline'), steps = tl ? $$('li', tl) : [];
